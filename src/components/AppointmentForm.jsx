@@ -1,0 +1,204 @@
+import { useEffect, useState } from "react";
+import { Mail, MessageCircle, AlertCircle, CheckCircle2, X, Phone } from "lucide-react";
+import { Container, SectionHead } from "./ui.jsx";
+import { hospital, doctors, departments } from "../data/hospital.js";
+import { telHref, waHref } from "../lib.jsx";
+
+const todayStr = () => {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 10);
+};
+const initial = { name: "", phone: "", email: "", doctorId: "", department: "", date: "", time: "", reason: "", consent: false };
+const specialities = departments.filter((d) => !d.facility && d.featured !== "pharmacy");
+
+function validate(v) {
+  const e = {};
+  if (v.name.trim().length < 2) e.name = "Please enter the patient's full name.";
+  const digits = v.phone.replace(/[\s\-()]/g, "").replace(/^(\+91|91|0)(?=\d{10}$)/, "");
+  if (!/^[6-9]\d{9}$/.test(digits)) e.phone = "Enter a valid 10-digit Indian mobile number.";
+  if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) e.email = "Enter a valid email address, or leave it blank.";
+  if (!v.date) e.date = "Choose your preferred date.";
+  else if (v.date < todayStr()) e.date = "Date cannot be in the past.";
+  if (!v.time) e.time = "Choose a preferred time of day.";
+  if (v.reason.length > 300) e.reason = "Please keep this under 300 characters.";
+  if (!v.consent) e.consent = "Please confirm to continue.";
+  return e;
+}
+
+function buildSummary(v) {
+  const doc = doctors.find((d) => String(d.id) === String(v.doctorId));
+  const dept = departments.find((d) => d.id === v.department);
+  return [
+    "APPOINTMENT REQUEST (not confirmed)",
+    `Patient name: ${v.name.trim()}`,
+    `Phone: ${v.phone.trim()}`,
+    v.email ? `Email: ${v.email.trim()}` : null,
+    `Doctor: ${doc ? `${doc.name} (${doc.designation})` : "No preference"}`,
+    `Speciality: ${dept ? dept.name : "Not specified"}`,
+    `Preferred date: ${v.date}`,
+    `Preferred time: ${v.time}`,
+    v.reason ? `Reason / notes: ${v.reason.trim()}` : null,
+  ].filter(Boolean).join("\n");
+}
+
+function Field({ id, label, error, hint, children }) {
+  return (
+    <div>
+      <div className="relative">{children}</div>
+      {hint && !error && <p id={`${id}-hint`} className="mt-1.5 text-[13px] text-muted">{hint}</p>}
+      {error && (
+        <p id={`${id}-err`} className="mt-1.5 flex items-start gap-1.5 text-[13px] font-medium text-emergency">
+          <AlertCircle size={15} className="mt-px shrink-0" aria-hidden="true" /> {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+const base = "peer block w-full rounded-md border bg-white px-3.5 pb-2 pt-6 text-[16px] text-ink focus:outline-none focus:ring-2 focus:ring-teal/30 min-h-[56px]";
+const lbl = "pointer-events-none absolute left-3.5 top-2 text-[12px] font-medium text-muted transition-all peer-placeholder-shown:top-[17px] peer-placeholder-shown:text-[16px] peer-focus:top-2 peer-focus:text-[12px] peer-focus:text-teal-deep motion-reduce:transition-none";
+const cls = (err) => `${base} ${err ? "border-emergency" : "border-line focus:border-teal"}`;
+const aria = (id, e, hint) => ({ "aria-invalid": e ? "true" : undefined, "aria-describedby": e ? `${id}-err` : hint ? `${id}-hint` : undefined });
+
+export default function AppointmentForm({ prefill }) {
+  const [v, setV] = useState(initial);
+  const [errors, setErrors] = useState({});
+  const [toast, setToast] = useState(null);
+  const set = (k) => (e) => setV((p) => ({ ...p, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
+
+  useEffect(() => {
+    if (!prefill) return;
+    setV((p) => ({
+      ...p,
+      ...(prefill.doctorId ? { doctorId: String(prefill.doctorId), department: doctors.find((d) => d.id === prefill.doctorId)?.dept || p.department } : {}),
+      ...(prefill.department ? { department: prefill.department, doctorId: "" } : {}),
+      ...(prefill.reason ? { reason: prefill.reason } : {}),
+    }));
+  }, [prefill]);
+
+  function submit(kind) {
+    return (ev) => {
+      ev.preventDefault();
+      const errs = validate(v);
+      setErrors(errs);
+      const first = Object.keys(errs)[0];
+      if (first) {
+        document.getElementById(`f-${first}`)?.focus();
+        return;
+      }
+      const summary = buildSummary(v);
+      if (kind === "email") {
+        const subject = `Appointment request: ${v.name.trim()} (${v.date})`;
+        window.location.href = `mailto:${hospital.bookingEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary + "\n\nPlease confirm the appointment by reply.")}`;
+      } else {
+        window.open(waHref(hospital.whatsapp.number, summary), "_blank", "noopener");
+      }
+      setToast(kind);
+    };
+  }
+
+  return (
+    <section id="appointment" aria-labelledby="appt-title" className="py-16 sm:py-24">
+      <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16">
+        <div>
+          <SectionHead index="09" eyebrow="Appointment" id="appt-title" lead="Fill in the form and send it to us by email or WhatsApp. We will contact you to confirm a slot.">
+            Request an <b>appointment.</b>
+          </SectionHead>
+          <div className="rounded-md border border-[#C28A2E]/70 bg-[#FFF8E8] p-4 text-[15px] leading-relaxed text-[#4a2800]">
+            <strong>This is a request, not a confirmed booking.</strong> Your appointment is confirmed only when our team replies to you.
+          </div>
+          <div className="mt-4 rounded-md border border-emergency/40 bg-white p-4">
+            <p className="text-[15px] font-medium text-ink">Is this an emergency? Do not use the form.</p>
+            <a href={telHref(hospital.emergency.tel)} className="btn-emergency mt-3 w-full sm:w-auto"><Phone size={18} aria-hidden="true" /> Call {hospital.emergency.display}</a>
+          </div>
+          <p className="mt-4 text-[14px] text-muted">
+            Prefer to talk? Call <a className="font-medium text-teal underline" href={telHref(hospital.landline.tel)}>{hospital.landline.display}</a>.
+          </p>
+        </div>
+
+        <form noValidate onSubmit={submit("email")} className="rounded-md border border-line bg-white p-5 shadow-card sm:p-8" aria-describedby="form-note">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field id="f-name" error={errors.name}>
+              <input id="f-name" value={v.name} onChange={set("name")} placeholder=" " autoComplete="name" required className={cls(errors.name)} {...aria("f-name", errors.name)} />
+              <label htmlFor="f-name" className={lbl}>Patient name *</label>
+            </Field>
+            <Field id="f-phone" error={errors.phone}>
+              <input id="f-phone" type="tel" inputMode="tel" value={v.phone} onChange={set("phone")} placeholder=" " autoComplete="tel" required className={cls(errors.phone)} {...aria("f-phone", errors.phone)} />
+              <label htmlFor="f-phone" className={lbl}>Mobile number *</label>
+            </Field>
+            <Field id="f-email" error={errors.email} hint="Optional">
+              <input id="f-email" type="email" inputMode="email" value={v.email} onChange={set("email")} placeholder=" " autoComplete="email" className={cls(errors.email)} {...aria("f-email", errors.email, true)} />
+              <label htmlFor="f-email" className={lbl}>Email</label>
+            </Field>
+            <Field id="f-department" hint="Optional">
+              <select id="f-department" value={v.department} onChange={(e) => setV((p) => ({ ...p, department: e.target.value, doctorId: "" }))} className={cls()} {...aria("f-department", null, true)}>
+                <option value="">Any / not sure</option>
+                {specialities.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+              </select>
+              <label htmlFor="f-department" className="pointer-events-none absolute left-3.5 top-2 text-[12px] font-medium text-muted">Speciality</label>
+            </Field>
+            <div className="sm:col-span-2">
+              <Field id="f-doctorId" hint="Optional. Visiting days are to be confirmed by the hospital.">
+                <select id="f-doctorId" value={v.doctorId} onChange={set("doctorId")} className={cls()} {...aria("f-doctorId", null, true)}>
+                  <option value="">No preference</option>
+                  {doctors.filter((d) => !v.department || d.dept === v.department).map((d) => <option key={d.id} value={d.id}>{d.name} ({d.designation})</option>)}
+                </select>
+                <label htmlFor="f-doctorId" className="pointer-events-none absolute left-3.5 top-2 text-[12px] font-medium text-muted">Preferred doctor</label>
+              </Field>
+            </div>
+            <Field id="f-date" error={errors.date}>
+              <input id="f-date" type="date" min={todayStr()} value={v.date} onChange={set("date")} required className={cls(errors.date)} {...aria("f-date", errors.date)} />
+              <label htmlFor="f-date" className="pointer-events-none absolute left-3.5 top-2 text-[12px] font-medium text-muted">Preferred date *</label>
+            </Field>
+            <Field id="f-time" error={errors.time} hint="OPD timings are to be confirmed by the hospital.">
+              <select id="f-time" value={v.time} onChange={set("time")} required className={cls(errors.time)} {...aria("f-time", errors.time, true)}>
+                <option value="">Select</option>
+                <option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option>
+              </select>
+              <label htmlFor="f-time" className="pointer-events-none absolute left-3.5 top-2 text-[12px] font-medium text-muted">Preferred time *</label>
+            </Field>
+            <div className="sm:col-span-2">
+              <Field id="f-reason" error={errors.reason} hint={`${v.reason.length}/300. Optional. Please do not include sensitive medical details.`}>
+                <textarea id="f-reason" rows={3} maxLength={320} value={v.reason} onChange={set("reason")} placeholder=" " className={`${cls(errors.reason)} resize-y`} {...aria("f-reason", errors.reason, true)} />
+                <label htmlFor="f-reason" className={lbl}>Reason for visit</label>
+              </Field>
+            </div>
+          </div>
+
+          <div className="mt-5">
+            <label className="flex cursor-pointer items-start gap-3 text-[15px] leading-snug text-ink">
+              <input id="f-consent" type="checkbox" checked={v.consent} onChange={set("consent")} className="mt-0.5 h-6 w-6 shrink-0 accent-[#007F73]" aria-invalid={errors.consent ? "true" : undefined} aria-describedby={errors.consent ? "f-consent-err" : undefined} />
+              <span>I understand this is a request, not a confirmed appointment, and I agree to send these details to the hospital.</span>
+            </label>
+            {errors.consent && <p id="f-consent-err" className="mt-1.5 flex items-center gap-1.5 text-[13px] font-medium text-emergency"><AlertCircle size={15} aria-hidden="true" /> {errors.consent}</p>}
+          </div>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <button type="submit" className="btn-primary min-h-[52px]"><Mail size={18} aria-hidden="true" /> Send request by email</button>
+            <button type="button" onClick={submit("whatsapp")} className="btn-outline min-h-[52px]"><MessageCircle size={18} aria-hidden="true" /> Send via WhatsApp</button>
+          </div>
+          <p id="form-note" className="mt-4 text-[13px] leading-relaxed text-muted">
+            Frontend-only form: nothing is stored on this website. The button opens your email app or WhatsApp with the details filled in; you press Send. If it does not open, call {hospital.landline.display}.
+          </p>
+        </form>
+      </Container>
+
+      {toast && (
+        <div role="status" className="fixed inset-x-3 bottom-[88px] z-50 mx-auto max-w-md rounded-md border border-teal/30 bg-white p-4 shadow-lift md:bottom-6 md:left-auto md:right-6 md:mx-0">
+          <div className="flex items-start gap-3">
+            <CheckCircle2 size={22} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+            <div className="flex-1 text-[14px] leading-relaxed text-ink">
+              <p className="font-semibold">Request prepared, not yet sent</p>
+              <p className="mt-1 text-muted">
+                {toast === "email" ? "Your email app should have opened. Press Send there to submit." : "WhatsApp should have opened in a new tab. Press Send there to submit."} This does not confirm an appointment. If nothing opened, call{" "}
+                <a className="font-medium text-teal underline" href={telHref(hospital.landline.tel)}>{hospital.landline.display}</a>.
+              </p>
+            </div>
+            <button type="button" onClick={() => setToast(null)} aria-label="Dismiss message" className="-mr-2 -mt-2 inline-flex h-11 w-11 items-center justify-center text-muted hover:text-ink"><X size={18} /></button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

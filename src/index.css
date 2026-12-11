@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-padding-top: 84px;
+    scroll-padding-bottom: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    overflow-x: hidden;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  @screen md { body { padding-bottom: 0; } }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid #16245A; outline-offset: 3px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+  ::selection { background: #19B8C9; color: #00231f; }
+}
+
+@layer components {
+  .eyebrow { @apply flex items-center gap-3 text-[13px] font-medium uppercase tracking-[0.16em] text-teal-deep; }
+  .eyebrow::after { content: ""; @apply h-px w-10 bg-teal/40; }
+  .display { @apply font-light tracking-editorial leading-[1.04] text-ink; }
+  .display b { @apply font-medium text-teal; }
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md px-5 text-[15px] font-medium transition-colors motion-reduce:transition-none; }
+  .btn-emergency { @apply btn bg-emergency text-white shadow-card hover:bg-emergency-dark; }
+  .btn-primary { @apply btn bg-teal text-white hover:bg-teal-deep; }
+  .btn-outline { @apply btn border border-teal/50 bg-white text-teal hover:border-teal hover:bg-teal-mist; }
+  .btn-light { @apply btn bg-white text-navy hover:bg-teal-mist; }
+  .ph { @apply rounded-[3px] border border-dashed border-[#C28A2E] bg-[#FFF1D6] px-1.5 py-px text-[0.92em] font-medium text-[#6B3A00]; }
+  .hair { @apply border-t border-line; }
+}
+
+@media (hover: hover) {
+  .hover-lift { transition: transform .25s ease, box-shadow .25s ease; }
+  .hover-lift:hover { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
