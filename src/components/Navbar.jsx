@@ -24,12 +24,12 @@ export default function Navbar({ onBook }) {
     let ticking = false;
 
     const updateActiveLink = () => {
-      const marker = window.scrollY + 180;
+      const marker = 180;
       let current = "#about-us";
 
       links.forEach(({ href }) => {
         const section = document.querySelector(href);
-        if (section && section.offsetTop <= marker) current = href;
+        if (section && section.getBoundingClientRect().top <= marker) current = href;
       });
 
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
@@ -85,7 +85,7 @@ export default function Navbar({ onBook }) {
               href={l.href}
               onClick={() => setActive(l.href)}
               aria-current={active === l.href ? "location" : undefined}
-              className={`relative whitespace-nowrap py-3 text-[13px] font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-teal after:transition-transform ${
+              className={`relative whitespace-nowrap py-3 text-[13px] font-medium transition-[color,transform] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-teal after:transition-transform motion-safe:hover:-translate-y-0.5 ${
                 active === l.href
                   ? "text-teal after:scale-x-100"
                   : "text-ink/80 after:scale-x-0 hover:text-teal"

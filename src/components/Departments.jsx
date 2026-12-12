@@ -15,7 +15,7 @@ function DeptCard({ d, onBook, index }) {
     <Reveal as="article" delay={Math.min(index * 0.05, 0.2)} className="group flex h-[280px] flex-col overflow-hidden rounded-md border border-line bg-white shadow-card hover-lift">
       {d.img && (
         <div className="relative h-[100px] shrink-0 overflow-hidden">
-          <Img name={d.img} alt={d.alt} sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 100vw" className="h-full w-full object-cover" />
+          <Img name={d.img} alt={d.alt} sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 100vw" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
           {d.featured && (
             <span className="absolute left-3 top-3 rounded-sm bg-white px-2.5 py-1 text-[12px] font-semibold uppercase tracking-wider text-navy">24/7</span>
           )}

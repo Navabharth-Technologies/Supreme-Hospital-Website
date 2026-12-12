@@ -16,7 +16,7 @@ function DoctorCard({ d, i, onBook, onOpen }) {
     <Reveal
       as="li"
       delay={Math.min(i * 0.025, 0.2)}
-      className="group relative flex cursor-pointer flex-col overflow-hidden rounded-md border border-line bg-white shadow-card focus-within:shadow-lift"
+      className="group relative flex cursor-pointer flex-col overflow-hidden rounded-md border border-line bg-white shadow-card hover-lift shimmer-hover focus-within:shadow-lift"
       role="button"
       tabIndex={0}
       onClick={() => onOpen(d)}
