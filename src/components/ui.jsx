@@ -56,5 +56,5 @@ export function SectionHead({ index, eyebrow, id, children, lead }) {
 }
 
 export function Container({ children, className = "" }) {
-  return <div className={`mx-auto w-full max-w-[1200px] px-5 sm:px-8 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-[1600px] px-5 sm:px-8 ${className}`}>{children}</div>;
 }

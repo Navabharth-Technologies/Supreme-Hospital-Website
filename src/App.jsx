@@ -26,10 +26,10 @@ export default function App() {
       <Navbar onBook={onBook} />
       <main id="main">
         <Hero onBook={onBook} />
+        <WhyUs />
         <QuickInfo />
         <Departments onBook={onBook} />
         <Doctors onBook={onBook} />
-        <WhyUs />
         <Journey />
         <Insurance />
         <Packages onBook={onBook} />

@@ -1,5 +1,3 @@
-/* Re-drawn SVG approximation of the sun-and-S emblem from the signage photo.
-   PLACEHOLDER: replace with the official vector logo when available. */
 export function Mark({ size = 44 }) {
   const rays = Array.from({ length: 16 }, (_, i) => {
     const a = (i * 22.5 * Math.PI) / 180;
@@ -17,11 +15,11 @@ export function Mark({ size = 44 }) {
 
 export default function Logo({ onDark = false, compact = false }) {
   return (
-    <span className="flex items-center gap-2.5">
-      <Mark size={compact ? 38 : 44} />
+    <span className="flex items-center gap-2.5" aria-label="Supreme Multi Speciality Hospital">
+      <Mark size={compact ? 36 : 44} />
       <span className="leading-none">
-        <span className={`block text-[22px] font-semibold uppercase tracking-[0.14em] ${onDark ? "text-white" : "text-teal"}`}>Supreme</span>
-        <span className={`mt-1 block text-[11px] font-medium tracking-[0.06em] ${onDark ? "text-white/85" : "text-navy"}`}>
+        <span className={`block text-[20px] font-semibold uppercase tracking-[0.12em] ${onDark ? "text-white" : "text-teal"}`}>Supreme</span>
+        <span className={`mt-1 block whitespace-nowrap text-[10px] font-medium tracking-[0.04em] ${onDark ? "text-white/85" : "text-navy"}`}>
           Multi Speciality Hospital
         </span>
       </span>

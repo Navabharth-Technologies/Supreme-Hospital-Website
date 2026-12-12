@@ -44,9 +44,9 @@ export default function Footer() {
       </Container>
       <div className="border-t border-white/15">
         <Container className="space-y-3 py-6 text-[13px] leading-relaxed text-white/80">
-          <p><strong className="text-white">Medical disclaimer:</strong> Information on this website is general and is not a substitute for professional medical advice, diagnosis or treatment. In an emergency, call {hospital.emergency.display} immediately.</p>
           <p className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <span>© {new Date().getFullYear()} Supreme Multi Speciality Hospital</span>
+            <a href="https://www.navabharathtechnologies.com/" target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center underline hover:text-white">Powered by Navabharath Technologies</a>
             <button type="button" onClick={() => dlg.current?.showModal()} className="min-h-[44px] underline hover:text-white">Privacy notice</button>
           </p>
         </Container>

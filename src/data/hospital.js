@@ -21,7 +21,7 @@ export const hospital = {
     "https://www.google.com/maps?q=" +
     encodeURIComponent("Supreme Multi Speciality Hospital, Dattagalli Ring Road, Mysore 570022") +
     "&output=embed",
-  googleReviewsUrl: "", // PLACEHOLDER: paste verified Google reviews URL; the link appears automatically
+  googleReviewsUrl: "https://www.google.com/maps/place/Supreme+Multispeciality+Hospital/@12.2811315,76.6042328,17z/data=!4m8!3m7!1s0x3baf6563715ececf:0x2c990e65779d797b!8m2!3d12.2811315!4d76.6068077!9m1!1b1!16s%2Fg%2F11y8sr0qrm?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
   opdTimings: PH,
   visitingHours: PH,
   parking: PH,
@@ -46,11 +46,10 @@ export const doctors = [
   { id: 13, name: "Dr Chethan, Hepatologist", designation: "Consultant Radiologist", qualifications: "MBBS, DMRD, DNB (Radiology)", kmc: "90037", dept: "radiology" },
   { id: 14, name: "Dr Shwetha Acharya", designation: "Consultant Anaesthesiologist", qualifications: "MBBS, MD", kmc: "114339", dept: "anaesthesiology" },
   { id: 15, name: "Dr Ninad Varghese", designation: "Consultant Emergency Medicine physician / DMS", qualifications: "MBBS, MEM", kmc: "MAH 2019 0001083 KTK", dept: "emergency" },
-].map((d) => ({ ...d, experience: PH, visitingDays: PH }));
+].map((d) => ({ ...d, experience: PH, visitingDays: PH, photo: "/doctor-placeholder.svg" }));
 
 /* Departments: derived from the supplied doctor list, plus facilities visible in supplied photos. */
 export const departments = [
-  { id: "emergency", name: "Emergency", img: "emergency-ward", alt: "Emergency and observation beds with blue privacy curtains", featured: "emergency", span: "lg:col-span-7 lg:row-span-2", note: "Emergency care is available 24/7." },
   { id: "pharmacy", name: "Pharmacy", img: "pharmacy", alt: "Pharmacy counter with medicine shelves", featured: "pharmacy", span: "lg:col-span-5", note: "Pharmacy open 24/7." },
   { id: "paediatrics", name: "Paediatrics", img: "consultation-room", alt: "Consultation room with examination couch", span: "lg:col-span-5", note: "Includes a neonatology fellowship (IAP) and a paediatric neuro physician, as listed under Doctors." },
   { id: "orthopaedics", name: "Orthopaedics", span: "lg:col-span-4" },
@@ -96,14 +95,23 @@ export const packages = [
 ];
 
 export const faqs = [
-  { q: "What are the visiting hours?", a: `Visiting hours: ${PH}. Please call ${"0821-4519566"} to confirm before you travel.` },
-  { q: "Which documents should I bring?", a: `Typical guidance: a photo ID, any earlier prescriptions and reports, and your insurance or scheme card if you have one. Hospital to confirm the official list: ${PH}.` },
+  { q: "What are the visiting hours?", a: "Please call 0821-4519566 to confirm current visiting hours before you travel." },
+  { q: "Which documents should I bring?", a: "Bring a photo ID, earlier prescriptions and reports, and your insurance or scheme card if you have one." },
   { q: "How do I book an appointment?", a: "Use the appointment form on this page. It opens a pre-filled email or WhatsApp message that you send to us. Submitting a request does not confirm an appointment. You can also call 0821-4519566." },
-  { q: "Will I get a confirmation?", a: `Your appointment is confirmed only when our team replies to you. Expected response time: ${PH}.` },
+  { q: "Will I get a confirmation?", a: "Your appointment is confirmed only when our team replies to you. Please call 0821-4519566 if you need urgent confirmation." },
   { q: "Is emergency care available at night?", a: "Yes. Emergency is available 24/7. Call 0821-2336333." },
   { q: "Is the pharmacy open 24/7?", a: "Yes. The pharmacy is open 24/7." },
   { q: "Do you accept my insurance or government scheme?", a: "We have not published a list of accepted insurers or schemes here. Please call or WhatsApp with your insurer and policy details to confirm before admission." },
-  { q: "What payment modes and billing options are available?", a: `Payment modes and billing process: ${PH}.` },
+  { q: "What payment modes and billing options are available?", a: "Please contact the hospital reception or billing desk for current payment modes and billing options." },
 ];
 
-export const reviews = []; // PLACEHOLDER: add only real Google reviews { name, rating, text, date }
+export const reviews = [
+  { name: "Namitha N", rating: null, text: "One of the best hospital experiences I have had with very caring doctors and nurses. Dr. Pushpalatha mam takes personal care and is really very kind and patient. The nursing staff also took excellent care of us.", date: "1 week ago", featured: "Highly recommended" },
+  { name: "Gaurav Urs M R", rating: null, text: "I am blessed with a baby girl. My experience in this hospital is very good. The ambience of the hospital is really soothing like home. Dr. Pushpalatha madam is responsible and caring towards her patients.", date: "1 month ago" },
+  { name: "Yashu Gowda", rating: null, text: "I had a wonderful experience at this hospital. A heartfelt thanks to Dr. Pushpalatha mam for her excellent care, patience, kindness, and support throughout my pregnancy and delivery. She guided me at every step and made me feel comfortable.", date: "1 month ago" },
+  { name: "Sanjay nd Sanju", rating: null, text: "We had an incredible experience at the hospital, especially during a stressful emergency situation. Dr. Pushpalatha madam handled the case expertly and did a phenomenal job. Special thanks to our pediatrician, Dr. Yogesh.", date: "2 months ago" },
+  { name: "Sowndarya Sonu", rating: null, text: "Excellent experience at Supreme Hospital during my delivery. The hospital is clean, well-maintained, and provides a comfortable, homely atmosphere.", date: "2 months ago" },
+  { name: "Naveen Sakthi", rating: null, text: "Visited the hospital at around 11 PM with my son for stomach pain. Dr. Sharon was excellent in communication and treatment. He patiently explained the actual condition and emphasized the importance of avoiding unnecessary treatment.", date: "3 weeks ago" },
+  { name: "Chandrashekar Kumaraswamy", rating: null, text: "Highly recommend this hospital! The treatment I received here was absolutely wonderful. A special thanks to Dr. Pushpalatha and Sister Mangala for their incredible coordination and care. The entire staff works seamlessly together.", date: "6 months ago" },
+  { name: "Neela Swamy", rating: null, text: "A team of skilled doctors with all the facilities that provide confidence, security, and safety. Well-trained staff who care like family members. Truly a wonderful experience with compassionate and friendly service.", date: "6 months ago · Translated by Google" },
+];

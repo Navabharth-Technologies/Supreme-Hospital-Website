@@ -10,17 +10,18 @@ export default function Reviews() {
   return (
     <section id="reviews" aria-labelledby="rev-title" className="py-16 sm:py-24">
       <Container>
-        <SectionHead index="07" eyebrow="Patient voices" id="rev-title">
+        <SectionHead index="07" eyebrow="Testimonials" id="rev-title">
           What families <b>say about us.</b>
         </SectionHead>
         {has ? (
           <div className="max-w-3xl">
             <figure aria-live="polite" className="rounded-md border border-line bg-white p-6 shadow-card sm:p-8">
-              <div className="flex gap-1 text-terra" role="img" aria-label={`${r.rating} out of 5 stars`}>
-                {Array.from({ length: r.rating }).map((_, k) => <Star key={k} size={18} fill="currentColor" aria-hidden="true" />)}
+              <div className="flex items-center gap-2">
+                {r.featured && <span className="rounded-sm bg-terra-soft px-2.5 py-1 text-[12px] font-semibold text-emergency">{r.featured}</span>}
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted"><Star size={16} fill="currentColor" className="text-terra" aria-hidden="true" /> Google review</span>
               </div>
               <blockquote className="mt-4 text-[20px] font-light leading-relaxed tracking-editorial">{r.text}</blockquote>
-              <figcaption className="mt-5 text-[15px] text-muted">{r.name} · Google review</figcaption>
+              <figcaption className="mt-5 text-[15px] text-muted">{r.name} · {r.date}</figcaption>
             </figure>
             <div className="mt-4 flex items-center gap-2">
               <button type="button" aria-label="Previous review" onClick={() => setI((i - 1 + reviews.length) % reviews.length)} className="btn-outline !px-3"><ChevronLeft size={20} /></button>

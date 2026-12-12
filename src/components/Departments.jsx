@@ -56,7 +56,7 @@ export default function Departments({ onBook }) {
   return (
     <section id="departments" aria-labelledby="dept-title" className="py-16 sm:py-24">
       <Container>
-        <SectionHead index="01" eyebrow="Departments" id="dept-title" lead="Specialities are listed from our supplied consultant roster. Facilities shown are those in our own photographs.">
+        <SectionHead index="02" eyebrow="Departments" id="dept-title" lead="Specialities are listed from our supplied consultant roster. Facilities shown are those in our own photographs.">
           Specialist care, <b>round the clock</b> where it matters most.
         </SectionHead>
         <Reveal>

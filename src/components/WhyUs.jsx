@@ -43,9 +43,9 @@ function Stat({ s }) {
 
 export default function WhyUs() {
   return (
-    <section id="why-us" aria-labelledby="why-title" className="py-16 sm:py-24">
+    <section id="about-us" aria-labelledby="why-title" className="py-16 sm:py-24">
       <Container>
-        <SectionHead index="03" eyebrow="Why choose us" id="why-title" lead="We only publish numbers the hospital has verified. Figures still being confirmed are marked.">
+        <SectionHead index="01" eyebrow="About us" id="why-title" lead="We only publish numbers the hospital has verified. Figures still being confirmed are marked.">
           A hospital you can <b>see</b> before you visit.
         </SectionHead>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
