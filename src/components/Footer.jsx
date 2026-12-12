@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Mail } from "lucide-react";
 import Logo from "./Logo.jsx";
 import { Container } from "./ui.jsx";
@@ -7,8 +7,7 @@ import { telHref } from "../lib.jsx";
 
 const quick = [["#departments", "Departments"], ["#doctors", "Doctors"], ["#packages", "Health packages"], ["#insurance", "Insurance"], ["#faq", "FAQ"], ["#appointment", "Book appointment"], ["#contact", "Contact"]];
 
-export default function Footer() {
-  const dlg = useRef(null);
+export default function Footer({ onBook }) {
   const [email, setEmail] = useState("");
   const [err, setErr] = useState("");
   const sub = (e) => {
@@ -19,9 +18,11 @@ export default function Footer() {
   };
   return (
     <footer className="on-dark bg-navy-deep text-white">
-      <Container className="grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1.3fr]">
+      <Container className="grid grid-cols-1 gap-10 py-14 md:grid-cols-[1.3fr_1fr_1.3fr]">
         <div>
-          <Logo onDark />
+          <a href="#top" className="inline-flex rounded-sm" aria-label="Supreme Multi Speciality Hospital home">
+            <Logo onDark />
+          </a>
           <p className="mt-4 text-[15px] text-white/85">{hospital.tagline}.</p>
           <address className="mt-4 text-[14px] not-italic leading-relaxed text-white/85">{hospital.address.full}</address>
           <p className="mt-3 text-[14px]">Emergency: <a className="font-semibold underline" href={telHref(hospital.emergency.tel)}>{hospital.emergency.display}</a><br />Landline: <a className="underline" href={telHref(hospital.landline.tel)}>{hospital.landline.display}</a></p>
@@ -29,7 +30,7 @@ export default function Footer() {
         <nav aria-label="Footer">
           <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-white/75">Quick links</p>
           <ul className="mt-3">
-            {quick.map(([h, l]) => <li key={h}><a href={h} className="inline-flex min-h-[40px] items-center text-[15px] text-white/90 hover:text-white hover:underline">{l}</a></li>)}
+            {quick.map(([h, l]) => <li key={h}><a href={h} onClick={h === "#appointment" ? (event) => { event.preventDefault(); onBook?.({}); } : undefined} className="inline-flex min-h-[40px] items-center text-[15px] text-white/90 hover:text-white hover:underline">{l}</a></li>)}
           </ul>
         </nav>
         <form onSubmit={sub} noValidate>
@@ -46,20 +47,20 @@ export default function Footer() {
         <Container className="space-y-3 py-6 text-[13px] leading-relaxed text-white/80">
           <p className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <span>© {new Date().getFullYear()} Supreme Multi Speciality Hospital</span>
-            <a href="https://www.navabharathtechnologies.com/" target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center underline hover:text-white">Powered by Navabharath Technologies</a>
-            <button type="button" onClick={() => dlg.current?.showModal()} className="min-h-[44px] underline hover:text-white">Privacy notice</button>
+            <a
+              href="#top"
+              className="inline-flex min-h-[44px] items-center rounded-sm bg-white px-2 py-1 transition-opacity hover:opacity-90"
+              aria-label="Return to the home section"
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}navabharath-technologies-logo.png`}
+                alt="Navabharath Technologies"
+                className="h-9 w-auto"
+              />
+            </a>
           </p>
         </Container>
       </div>
-
-      <dialog ref={dlg} aria-labelledby="priv-title" className="w-[min(92vw,34rem)] rounded-lg p-0 text-ink backdrop:bg-black/60">
-        <div className="p-6">
-          <h2 id="priv-title" className="text-[22px] font-medium">Privacy notice</h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted">This website has no backend, no analytics and no tracking cookies. Details you enter in the appointment or newsletter forms are used only to prepare an email or WhatsApp message on your device. They reach the hospital only when you press Send in your email or WhatsApp app. Please do not share sensitive medical information in these messages.</p>
-          <p className="mt-3 text-[15px] text-muted">Full privacy policy and data-retention terms: <span className="ph">[PLACEHOLDER]</span></p>
-          <form method="dialog" className="mt-5"><button className="btn-primary">Close</button></form>
-        </div>
-      </dialog>
     </footer>
   );
 }

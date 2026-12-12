@@ -33,7 +33,7 @@ function Stat({ s }) {
   return (
     <div ref={ref} className="border-t border-line pt-5">
       <p className="text-[clamp(2.6rem,8vw,4rem)] font-light leading-none tracking-editorial text-teal tabular-nums">
-        {s.value != null ? n : <span className="ph !text-[18px] font-medium">[PLACEHOLDER]</span>}
+        {n}
       </p>
       <p className="mt-3 text-[15px] font-medium text-ink">{s.label}</p>
       {s.note && <p className="mt-1 text-[13px] text-muted">{s.note}</p>}
@@ -45,23 +45,21 @@ export default function WhyUs() {
   return (
     <section id="about-us" aria-labelledby="why-title" className="py-16 sm:py-24">
       <Container>
-        <SectionHead index="01" eyebrow="About us" id="why-title" lead="We only publish numbers the hospital has verified. Figures still being confirmed are marked.">
+        <SectionHead index="01" eyebrow="About us" id="why-title" lead="Explore the hospital profile, facilities and consultants through clear, easy-to-find information.">
           A hospital you can <b>see</b> before you visit.
         </SectionHead>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
-          {stats.map((s) => <Stat key={s.label} s={s} />)}
+          {stats.map((s, i) => <Reveal key={s.label} delay={i * 0.06}><Stat s={s} /></Reveal>)}
         </dl>
         <p className="mt-6 text-[15px] text-muted">Emergency care and pharmacy: open 24/7.</p>
 
-        <Reveal className="mt-12">
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:grid-rows-2">
-            {gallery.map((g) => (
-              <li key={g.img} className={`overflow-hidden rounded-md border border-line ${g.cls} ${g.cls ? "sm:col-span-2 sm:row-span-2" : ""}`}>
-                <Img name={g.img} alt={g.alt} sizes={g.cls ? "(min-width:640px) 600px, 100vw" : "(min-width:640px) 300px, 50vw"} className="h-full w-full object-cover" />
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:grid-rows-2">
+          {gallery.map((g, i) => (
+            <Reveal as="li" key={g.img} delay={i * 0.05} className={`overflow-hidden rounded-md border border-line ${g.cls} ${g.cls ? "sm:col-span-2 sm:row-span-2" : ""}`}>
+              <Img name={g.img} alt={g.alt} sizes={g.cls ? "(min-width:640px) 600px, 100vw" : "(min-width:640px) 300px, 50vw"} className="h-full w-full object-cover" />
+            </Reveal>
+          ))}
+        </ul>
       </Container>
     </section>
   );

@@ -1,6 +1,5 @@
 import { Container, Reveal, SectionHead } from "./ui.jsx";
 import { journey } from "../data/hospital.js";
-import { withPlaceholders } from "../lib.jsx";
 
 export default function Journey() {
   return (
@@ -13,17 +12,15 @@ export default function Journey() {
           </h2>
           <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-white/90">Knowing what to expect makes it easier. Here is the usual path.</p>
         </header>
-        <Reveal>
-          <ol className="grid gap-px overflow-hidden rounded-md border border-white/20 bg-white/20 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid gap-px overflow-hidden rounded-md border border-white/20 bg-white/20 sm:grid-cols-2 lg:grid-cols-4">
             {journey.map((s, i) => (
-              <li key={s.title} className="bg-teal-deep p-6">
+              <Reveal as="li" key={s.title} delay={i * 0.07} className="bg-teal-deep p-6">
                 <span className="text-[44px] font-light leading-none text-teal-bright tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-5 text-[22px] font-medium">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/90">{withPlaceholders(s.text)}</p>
-              </li>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/90">{s.text}</p>
+              </Reveal>
             ))}
-          </ol>
-        </Reveal>
+        </ol>
       </Container>
     </section>
   );

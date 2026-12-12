@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Mail, MessageCircle, AlertCircle, CheckCircle2, X, Phone } from "lucide-react";
-import { Container, SectionHead } from "./ui.jsx";
 import { hospital, doctors, departments } from "../data/hospital.js";
 import { telHref, waHref } from "../lib.jsx";
 
@@ -61,11 +60,19 @@ const lbl = "pointer-events-none absolute left-3.5 top-2 text-[12px] font-medium
 const cls = (err) => `${base} ${err ? "border-emergency" : "border-line focus:border-teal"}`;
 const aria = (id, e, hint) => ({ "aria-invalid": e ? "true" : undefined, "aria-describedby": e ? `${id}-err` : hint ? `${id}-hint` : undefined });
 
-export default function AppointmentForm({ prefill }) {
+export default function AppointmentForm({ prefill, open, onClose }) {
+  const dialogRef = useRef(null);
   const [v, setV] = useState(initial);
   const [errors, setErrors] = useState({});
   const [toast, setToast] = useState(null);
   const set = (k) => (e) => setV((p) => ({ ...p, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    else if (!open && dialog.open) dialog.close();
+  }, [open]);
 
   useEffect(() => {
     if (!prefill) return;
@@ -99,26 +106,35 @@ export default function AppointmentForm({ prefill }) {
   }
 
   return (
-    <section id="appointment" aria-labelledby="appt-title" className="py-16 sm:py-24">
-      <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16">
-        <div>
-          <SectionHead index="09" eyebrow="Appointment" id="appt-title" lead="Fill in the form and send it to us by email or WhatsApp. We will contact you to confirm a slot.">
-            Request an <b>appointment.</b>
-          </SectionHead>
-          <div className="rounded-md border border-[#C28A2E]/70 bg-[#FFF8E8] p-4 text-[15px] leading-relaxed text-[#4a2800]">
-            <strong>This is a request, not a confirmed booking.</strong> Your appointment is confirmed only when our team replies to you.
+    <dialog
+      ref={dialogRef}
+      id="appointment"
+      aria-labelledby="appt-title"
+      onCancel={(event) => event.preventDefault()}
+      className="m-auto max-h-[96dvh] w-[min(96vw,64rem)] overflow-hidden rounded-xl border-0 bg-white p-0 text-ink shadow-lift backdrop:bg-navy-deep/75 backdrop:backdrop-blur-sm"
+    >
+      <div className="max-h-[96dvh] overflow-y-auto">
+        <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-line bg-white/95 px-4 py-2 backdrop-blur sm:px-6">
+          <div>
+            <p className="eyebrow">Appointment request</p>
+            <h2 id="appt-title" className="mt-1 text-[24px] font-medium tracking-editorial text-ink sm:text-[30px]">Request an appointment</h2>
           </div>
-          <div className="mt-4 rounded-md border border-emergency/40 bg-white p-4">
-            <p className="text-[15px] font-medium text-ink">Is this an emergency? Do not use the form.</p>
-            <a href={telHref(hospital.emergency.tel)} className="btn-emergency mt-3 w-full sm:w-auto"><Phone size={18} aria-hidden="true" /> Call {hospital.emergency.display}</a>
+          <button type="button" onClick={onClose} aria-label="Close appointment form" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-paper">
+            <X size={20} aria-hidden="true" />
+          </button>
+        </header>
+        <div className="p-4">
+          <div className="mb-2 grid gap-2 sm:grid-cols-2">
+            <p className="rounded-md border border-[#C28A2E]/70 bg-[#FFF8E8] p-3 text-[13px] leading-relaxed text-[#4a2800]">
+              <strong>This is a request, not a confirmed booking.</strong> Your appointment is confirmed only when our team replies.
+            </p>
+            <div className="flex items-center justify-between gap-2 rounded-md border border-emergency/40 bg-white p-3">
+              <p className="text-[13px] font-medium text-ink">Emergency?</p>
+              <a href={telHref(hospital.emergency.tel)} className="btn-emergency min-h-[40px] px-3 text-[13px]"><Phone size={17} aria-hidden="true" /> Call {hospital.emergency.display}</a>
+            </div>
           </div>
-          <p className="mt-4 text-[14px] text-muted">
-            Prefer to talk? Call <a className="font-medium text-teal underline" href={telHref(hospital.landline.tel)}>{hospital.landline.display}</a>.
-          </p>
-        </div>
-
-        <form noValidate onSubmit={submit("email")} className="rounded-md border border-line bg-white p-5 shadow-card sm:p-8" aria-describedby="form-note">
-          <div className="grid gap-5 sm:grid-cols-2">
+          <form noValidate onSubmit={submit("email")} className="rounded-md border border-line bg-white p-3 shadow-card sm:p-4" aria-describedby="form-note">
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             <Field id="f-name" error={errors.name}>
               <input id="f-name" value={v.name} onChange={set("name")} placeholder=" " autoComplete="name" required className={cls(errors.name)} {...aria("f-name", errors.name)} />
               <label htmlFor="f-name" className={lbl}>Patient name *</label>
@@ -138,8 +154,8 @@ export default function AppointmentForm({ prefill }) {
               </select>
               <label htmlFor="f-department" className="pointer-events-none absolute left-3.5 top-2 text-[12px] font-medium text-muted">Speciality</label>
             </Field>
-            <div className="sm:col-span-2">
-              <Field id="f-doctorId" hint="Optional. Visiting days are to be confirmed by the hospital.">
+            <div className="sm:col-span-2 lg:col-span-1">
+              <Field id="f-doctorId" hint="Optional. The hospital team will confirm the consultant's availability.">
                 <select id="f-doctorId" value={v.doctorId} onChange={(e) => {
                   const doctorId = e.target.value;
                   const selectedDoctor = doctors.find((d) => String(d.id) === doctorId);
@@ -159,14 +175,14 @@ export default function AppointmentForm({ prefill }) {
               <input id="f-date" type="date" min={todayStr()} value={v.date} onChange={set("date")} required className={cls(errors.date)} {...aria("f-date", errors.date)} />
               <label htmlFor="f-date" className="pointer-events-none absolute left-3.5 top-2 text-[12px] font-medium text-muted">Preferred date *</label>
             </Field>
-            <Field id="f-time" error={errors.time} hint="OPD timings are to be confirmed by the hospital.">
+            <Field id="f-time" error={errors.time} hint="Select a preferred time. The hospital team will confirm the appointment.">
               <select id="f-time" value={v.time} onChange={set("time")} required className={cls(errors.time)} {...aria("f-time", errors.time, true)}>
                 <option value="">Select</option>
                 <option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option>
               </select>
               <label htmlFor="f-time" className="pointer-events-none absolute left-3.5 top-2 text-[12px] font-medium text-muted">Preferred time *</label>
             </Field>
-            <div className="sm:col-span-2">
+            <div className="sm:col-span-2 lg:col-span-2">
               <Field id="f-reason" error={errors.reason} hint={`${v.reason.length}/300. Optional. Please do not include sensitive medical details.`}>
                 <textarea id="f-reason" rows={3} maxLength={300} value={v.reason} onChange={set("reason")} placeholder=" " className={`${cls(errors.reason)} resize-y`} {...aria("f-reason", errors.reason, true)} />
                 <label htmlFor="f-reason" className={lbl}>Reason for visit</label>
@@ -174,7 +190,7 @@ export default function AppointmentForm({ prefill }) {
             </div>
           </div>
 
-          <div className="mt-5">
+          <div className="mt-3">
             <label className="flex cursor-pointer items-start gap-3 text-[15px] leading-snug text-ink">
               <input id="f-consent" type="checkbox" checked={v.consent} onChange={set("consent")} className="mt-0.5 h-6 w-6 shrink-0 accent-[#007F73]" aria-invalid={errors.consent ? "true" : undefined} aria-describedby={errors.consent ? "f-consent-err" : undefined} />
               <span>I understand this is a request, not a confirmed appointment, and I agree to send these details to the hospital.</span>
@@ -182,18 +198,17 @@ export default function AppointmentForm({ prefill }) {
             {errors.consent && <p id="f-consent-err" className="mt-1.5 flex items-center gap-1.5 text-[13px] font-medium text-emergency"><AlertCircle size={15} aria-hidden="true" /> {errors.consent}</p>}
           </div>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <button type="submit" className="btn-primary min-h-[52px]"><Mail size={18} aria-hidden="true" /> Send request by email</button>
             <button type="button" onClick={submit("whatsapp")} className="btn-outline min-h-[52px]"><MessageCircle size={18} aria-hidden="true" /> Send via WhatsApp</button>
           </div>
-          <p id="form-note" className="mt-4 text-[13px] leading-relaxed text-muted">
+          <p id="form-note" className="mt-3 text-[13px] leading-relaxed text-muted">
             Frontend-only form: nothing is stored on this website. The button opens your email app or WhatsApp with the details filled in; you press Send. If it does not open, call {hospital.landline.display}.
           </p>
-        </form>
-      </Container>
-
+          </form>
+        </div>
       {toast && (
-        <div role="status" className="fixed inset-x-3 bottom-[88px] z-50 mx-auto max-w-md rounded-md border border-teal/30 bg-white p-4 shadow-lift md:bottom-6 md:left-auto md:right-6 md:mx-0">
+        <div role="status" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-md border border-teal/30 bg-white p-4 shadow-lift sm:bottom-6">
           <div className="flex items-start gap-3">
             <CheckCircle2 size={22} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
             <div className="flex-1 text-[14px] leading-relaxed text-ink">
@@ -207,6 +222,7 @@ export default function AppointmentForm({ prefill }) {
           </div>
         </div>
       )}
-    </section>
+      </div>
+    </dialog>
   );
 }

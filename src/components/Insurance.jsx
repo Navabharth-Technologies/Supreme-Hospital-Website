@@ -16,7 +16,7 @@ export default function Insurance() {
               <ShieldQuestion size={30} className="text-teal" aria-hidden="true" />
               <h3 className="mt-4 text-[24px] font-medium tracking-editorial">Contact us to confirm</h3>
               <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-muted">
-                We have not published a list of accepted insurers, TPAs or government schemes on this website, so we cannot say here whether yours is accepted. Please tell us your insurer, policy or scheme name and we will confirm with you before admission.
+                Insurance coverage varies by policy and admission plan. Share your insurer, TPA or scheme name, and our team will confirm the details before admission.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a href={telHref(hospital.landline.tel)} className="btn-primary"><Phone size={18} aria-hidden="true" /> Call {hospital.landline.display}</a>
@@ -28,9 +28,9 @@ export default function Insurance() {
             <div className="rounded-md bg-paper p-5">
               <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-muted">Accepted insurers and schemes</p>
               <ul className="mt-4 space-y-3 text-[15px]">
-                <li className="flex items-center justify-between gap-3 border-b border-line pb-3"><span>Private insurers / TPAs</span><span className="ph">[PLACEHOLDER]</span></li>
-                <li className="flex items-center justify-between gap-3 border-b border-line pb-3"><span>Government schemes</span><span className="ph">[PLACEHOLDER]</span></li>
-                <li className="flex items-center justify-between gap-3"><span>Cashless facility</span><span className="ph">[PLACEHOLDER]</span></li>
+                <li className="flex items-center justify-between gap-3 border-b border-line pb-3"><span>Private insurers / TPAs</span><span className="text-muted">Confirmation required</span></li>
+                <li className="flex items-center justify-between gap-3 border-b border-line pb-3"><span>Government schemes</span><span className="text-muted">Confirmation required</span></li>
+                <li className="flex items-center justify-between gap-3"><span>Cashless facility</span><span className="text-muted">Confirmation required</span></li>
               </ul>
             </div>
           </div>

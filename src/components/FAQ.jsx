@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
-import { Container, SectionHead } from "./ui.jsx";
+import { Container, Reveal, SectionHead } from "./ui.jsx";
 import { faqs } from "../data/hospital.js";
-import { withPlaceholders } from "../lib.jsx";
 
 function Item({ f, i, open, toggle }) {
   const bid = `faq-btn-${i}`, pid = `faq-panel-${i}`;
   return (
-    <div className="border-b border-line">
+    <Reveal as="div" delay={Math.min(i * 0.035, 0.2)} className="border-b border-line">
       <h3>
         <button id={bid} type="button" aria-expanded={open} aria-controls={pid} onClick={toggle}
           className="flex min-h-[56px] w-full items-center justify-between gap-4 py-4 text-left text-[18px] font-medium text-ink hover:text-teal">
@@ -18,10 +17,10 @@ function Item({ f, i, open, toggle }) {
       <div id={pid} role="region" aria-labelledby={bid}
         className={`grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
         <div className="overflow-hidden">
-          <p className="max-w-2xl pb-5 text-[16px] leading-relaxed text-muted" {...(open ? {} : { inert: "" })}>{withPlaceholders(f.a)}</p>
+          <p className="max-w-2xl pb-5 text-[16px] leading-relaxed text-muted" {...(open ? {} : { inert: "" })}>{f.a}</p>
         </div>
       </div>
-    </div>
+    </Reveal>
   );
 }
 

@@ -41,7 +41,7 @@ export default function Hero({ onBook }) {
               <span className="flex items-center gap-2 text-[15px] font-semibold"><Phone size={18} aria-hidden="true" /> Emergency: Call Now</span>
               <span className="text-[13px] font-normal text-white/90">{hospital.emergency.display}</span>
             </a>
-            <a href="#appointment" onClick={() => onBook?.({})} className="btn-outline min-h-[56px] px-3 text-center text-[15px]">
+            <a href="#appointment" onClick={(event) => { event.preventDefault(); onBook?.({}); }} className="btn-outline min-h-[56px] px-3 text-center text-[15px]">
               <CalendarCheck size={18} aria-hidden="true" /> Book Appointment
             </a>
           </div>

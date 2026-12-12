@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, Star } from "lucide-react";
-import { Container, SectionHead } from "./ui.jsx";
+import { Container, Reveal, SectionHead } from "./ui.jsx";
 import { hospital, reviews } from "../data/hospital.js";
 
 export default function Reviews() {
@@ -14,7 +14,7 @@ export default function Reviews() {
           What families <b>say about us.</b>
         </SectionHead>
         {has ? (
-          <div className="max-w-3xl">
+          <Reveal className="max-w-3xl">
             <figure aria-live="polite" className="rounded-md border border-line bg-white p-6 shadow-card sm:p-8">
               <div className="flex items-center gap-2">
                 {r.featured && <span className="rounded-sm bg-terra-soft px-2.5 py-1 text-[12px] font-semibold text-emergency">{r.featured}</span>}
@@ -28,20 +28,20 @@ export default function Reviews() {
               <button type="button" aria-label="Next review" onClick={() => setI((i + 1) % reviews.length)} className="btn-outline !px-3"><ChevronRight size={20} /></button>
               <span className="ml-2 text-[14px] text-muted">{i + 1} / {reviews.length}</span>
             </div>
-          </div>
+          </Reveal>
         ) : (
-          <div className="max-w-3xl rounded-md border border-dashed border-[#C28A2E] bg-[#FFF8E8] p-6 sm:p-8">
+          <Reveal className="max-w-3xl rounded-md border border-dashed border-[#C28A2E] bg-[#FFF8E8] p-6 sm:p-8">
             <p className="text-[17px] leading-relaxed text-[#4a2800]">
-              <span className="ph">[PLACEHOLDER]</span> Verified Google reviews will appear here. We do not publish invented or paraphrased testimonials.
+              Verified patient testimonials can be reviewed on Google.
             </p>
             {hospital.googleReviewsUrl ? (
               <a href={hospital.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline mt-5">
                 Read our reviews on Google <ExternalLink size={16} aria-hidden="true" />
               </a>
             ) : (
-              <p className="mt-3 text-[14px] text-[#4a2800]">Google reviews link: <span className="ph">[PLACEHOLDER]</span></p>
+              <p className="mt-3 text-[14px] text-[#4a2800]">View verified reviews through the official Google listing.</p>
             )}
-          </div>
+          </Reveal>
         )}
       </Container>
     </section>

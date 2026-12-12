@@ -32,7 +32,7 @@ export default function MobileBar({ onBook }) {
         <a href={telHref(hospital.emergency.tel)} className="btn-emergency min-h-[52px] flex-col gap-0 px-2 leading-tight">
           <span className="flex items-center gap-1.5 text-[15px] font-semibold"><Phone size={18} aria-hidden="true" /> Call Emergency</span>
         </a>
-        <a href="#appointment" onClick={() => onBook?.({})} className="btn-primary min-h-[52px] px-2 text-[14px]">
+        <a href="#appointment" onClick={(event) => { event.preventDefault(); onBook?.({}); }} className="btn-primary min-h-[52px] px-2 text-[14px]">
           <CalendarCheck size={18} aria-hidden="true" /> Book
         </a>
         <a

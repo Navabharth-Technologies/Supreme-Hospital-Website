@@ -1,12 +1,12 @@
 import { Navigation, Phone, MapPin, ParkingCircle, Ambulance, Mail } from "lucide-react";
 import { Container, SectionHead } from "./ui.jsx";
 import { hospital } from "../data/hospital.js";
-import { telHref, withPlaceholders } from "../lib.jsx";
+import { telHref } from "../lib.jsx";
 
 export default function Location() {
   const rows = [
-    { icon: ParkingCircle, label: "Parking", body: withPlaceholders(hospital.parking) },
-    { icon: Ambulance, label: "Ambulance", body: <>{withPlaceholders(hospital.ambulance)}. For emergencies call <a className="font-medium text-teal underline" href={telHref(hospital.emergency.tel)}>{hospital.emergency.display}</a>.</> },
+    { icon: ParkingCircle, label: "Parking", body: hospital.parking },
+    { icon: Ambulance, label: "Ambulance", body: <>{hospital.ambulance}. For emergencies call <a className="font-medium text-teal underline" href={telHref(hospital.emergency.tel)}>{hospital.emergency.display}</a>.</> },
   ];
   return (
     <section id="contact" aria-labelledby="loc-title" className="border-t border-line bg-white py-16 sm:py-24">

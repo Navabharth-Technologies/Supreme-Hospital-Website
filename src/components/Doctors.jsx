@@ -2,15 +2,20 @@ import { useMemo, useState } from "react";
 import { Search, X, CalendarCheck, Hash, Clock, GraduationCap, Stethoscope } from "lucide-react";
 import { Container, Reveal, SectionHead } from "./ui.jsx";
 import { doctors, departments, hospital } from "../data/hospital.js";
-import { initials, withPlaceholders } from "../lib.jsx";
+import { initials } from "../lib.jsx";
 
 const tints = ["bg-teal-mist", "bg-terra-soft", "bg-[#E8ECF6]", "bg-[#E6F3EA]"];
 
 function DoctorCard({ d, i, onBook, onOpen }) {
   const deptName = departments.find((x) => x.id === d.dept)?.name;
-  const book = () => onBook({ doctorId: d.id });
+  const book = (event) => {
+    event.preventDefault();
+    onBook({ doctorId: d.id });
+  };
   return (
-    <li
+    <Reveal
+      as="li"
+      delay={Math.min(i * 0.025, 0.2)}
       className="group relative flex cursor-pointer flex-col overflow-hidden rounded-md border border-line bg-white shadow-card focus-within:shadow-lift"
       role="button"
       tabIndex={0}
@@ -34,13 +39,13 @@ function DoctorCard({ d, i, onBook, onOpen }) {
         <p className="mt-3 text-[14px] leading-relaxed text-muted">{d.qualifications}</p>
         <p className="mt-2 flex items-center gap-1.5 text-[13px] text-muted">
           <Hash size={15} className="shrink-0 text-teal" aria-hidden="true" />
-          <span>KMC: {withPlaceholders(d.kmc)}</span>
+          <span>KMC: {d.kmc}</span>
         </p>
 
         {/* Touch devices: details always visible */}
         <div className="mt-4 space-y-1 border-t border-line pt-3 text-[13px] text-muted [@media(hover:hover)]:hidden">
-          <p>Experience: {withPlaceholders(d.experience)}</p>
-          <p>Visiting days: {withPlaceholders(d.visitingDays)}</p>
+          <p>Experience: {d.experience}</p>
+          <p>Visiting days: {d.visitingDays}</p>
         </div>
         <a href="#appointment" onClick={book} className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-teal hover:underline [@media(hover:hover)]:hidden">
           <CalendarCheck size={16} aria-hidden="true" /> Book with {d.name.split(",")[0]}
@@ -54,15 +59,15 @@ function DoctorCard({ d, i, onBook, onOpen }) {
           <p className="mt-1 text-[14px] text-white/85">{d.designation}</p>
           <dl className="mt-5 space-y-3 text-[14px]">
             <div><dt className="text-[12px] uppercase tracking-wider text-white/75">Qualification</dt><dd className="mt-0.5">{d.qualifications}</dd></div>
-            <div><dt className="text-[12px] uppercase tracking-wider text-white/75">Experience</dt><dd className="mt-0.5">{withPlaceholders(d.experience)}</dd></div>
-            <div><dt className="text-[12px] uppercase tracking-wider text-white/75">Visiting days</dt><dd className="mt-0.5">{withPlaceholders(d.visitingDays)}</dd></div>
+            <div><dt className="text-[12px] uppercase tracking-wider text-white/75">Experience</dt><dd className="mt-0.5">{d.experience}</dd></div>
+            <div><dt className="text-[12px] uppercase tracking-wider text-white/75">Visiting days</dt><dd className="mt-0.5">{d.visitingDays}</dd></div>
           </dl>
         </div>
         <a href="#appointment" onClick={book} className="btn-light mt-4">
           <CalendarCheck size={18} aria-hidden="true" /> Book appointment
         </a>
       </div>
-    </li>
+    </Reveal>
   );
 }
 
@@ -80,7 +85,7 @@ export default function Doctors({ onBook }) {
   return (
     <section id="doctors" aria-labelledby="doc-title" className="border-y border-line bg-white py-16 sm:py-24">
       <Container>
-        <SectionHead index="03" eyebrow="Our consultants" id="doc-title" lead="Names, qualifications and KMC registration numbers appear exactly as supplied by the hospital. Experience and visiting days are to be confirmed.">
+        <SectionHead index="03" eyebrow="Our consultants" id="doc-title" lead="Consultant names, qualifications and registration details are presented for easy discovery. Confirm availability before your visit.">
           Meet the <b>doctors</b> who treat you.
         </SectionHead>
 
@@ -105,18 +110,18 @@ export default function Doctors({ onBook }) {
           </p>
         </div>
 
-        <Reveal>
-          {list.length ? (
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((d, i) => <DoctorCard key={d.id} d={d} i={i} onBook={onBook} onOpen={setSelected} />)}
-            </ul>
-          ) : (
+        {list.length ? (
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {list.map((d, i) => <DoctorCard key={d.id} d={d} i={i} onBook={onBook} onOpen={setSelected} />)}
+          </ul>
+        ) : (
+          <Reveal>
             <div className="rounded-md border border-dashed border-line p-8 text-center">
               <p className="text-[17px] text-ink">No consultants match “{q}”.</p>
               <button type="button" onClick={() => setQ("")} className="btn-outline mt-4">Show all 15 consultants</button>
             </div>
-          )}
-        </Reveal>
+          </Reveal>
+        )}
       </Container>
       {selected && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-deep/70 p-4" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setSelected(null)}>
@@ -125,8 +130,8 @@ export default function Doctors({ onBook }) {
               <X size={20} />
             </button>
             <div className="grid md:grid-cols-[240px_1fr]">
-              <div className="min-h-[260px] bg-teal-mist md:min-h-[520px]">
-                <img src={selected.photo} alt={`Profile illustration for ${selected.name}`} className="h-full w-full object-cover" />
+              <div className="flex min-h-[260px] items-center justify-center bg-teal-mist md:min-h-[520px]">
+                <span aria-hidden="true" className="text-[72px] font-light tracking-tight text-teal-deep">{initials(selected.name)}</span>
               </div>
               <div className="p-6 sm:p-8">
                 <p className="eyebrow">Consultant profile</p>
@@ -136,10 +141,10 @@ export default function Doctors({ onBook }) {
                   <div className="flex gap-3"><GraduationCap className="mt-0.5 shrink-0 text-teal" size={20} /><div><dt className="text-[12px] font-medium uppercase tracking-wider text-muted">Qualifications</dt><dd className="mt-1 text-[15px] text-ink">{selected.qualifications}</dd></div></div>
                   <div className="flex gap-3"><Stethoscope className="mt-0.5 shrink-0 text-teal" size={20} /><div><dt className="text-[12px] font-medium uppercase tracking-wider text-muted">Specialisation</dt><dd className="mt-1 text-[15px] text-ink">{departments.find((x) => x.id === selected.dept)?.name || selected.designation}</dd></div></div>
                   <div className="flex gap-3"><Clock className="mt-0.5 shrink-0 text-teal" size={20} /><div><dt className="text-[12px] font-medium uppercase tracking-wider text-muted">Consultation timings</dt><dd className="mt-1 text-[15px] text-ink">Please call {hospital.landline?.display || "0821-4519566"} to confirm the current consultation timing.</dd></div></div>
-                  <div className="flex gap-3"><Hash className="mt-0.5 shrink-0 text-teal" size={20} /><div><dt className="text-[12px] font-medium uppercase tracking-wider text-muted">Experience</dt><dd className="mt-1 text-[15px] text-ink">{selected.experience === "[PLACEHOLDER]" ? "Experience details can be confirmed by the hospital reception." : selected.experience}</dd></div></div>
+                  <div className="flex gap-3"><Hash className="mt-0.5 shrink-0 text-teal" size={20} /><div><dt className="text-[12px] font-medium uppercase tracking-wider text-muted">Experience</dt><dd className="mt-1 text-[15px] text-ink">{selected.experience}</dd></div></div>
                 </dl>
                 <p className="mt-6 border-t border-line pt-5 text-[15px] leading-relaxed text-muted">This consultant is listed with Supreme Multi Speciality Hospital. For a consultation, booking requirements and availability, contact the hospital or submit an appointment request.</p>
-                <a href="#appointment" onClick={() => { onBook({ doctorId: selected.id }); setSelected(null); }} className="btn-primary mt-6 w-full">
+                        <a href="#appointment" onClick={(event) => { event.preventDefault(); onBook({ doctorId: selected.id }); setSelected(null); }} className="btn-primary mt-6 w-full">
                   <CalendarCheck size={18} aria-hidden="true" /> Book Appointment
                 </a>
               </div>

@@ -21,15 +21,12 @@ export function Img({ name, alt, sizes = "100vw", eager = false, className = "" 
   );
 }
 
-export function Placeholder({ children }) {
-  return <span className="ph">[PLACEHOLDER]{children ? `: ${children}` : ""}</span>;
-}
-
 /** Subtle one-time reveal. Honoured by MotionConfig reducedMotion="user". */
-export function Reveal({ children, className = "", delay = 0, as = "div" }) {
+export function Reveal({ children, className = "", delay = 0, as = "div", ...props }) {
   const Tag = motion[as];
   return (
     <Tag
+      {...props}
       className={className}
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
