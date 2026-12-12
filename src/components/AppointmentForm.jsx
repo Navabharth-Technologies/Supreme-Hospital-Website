@@ -140,7 +140,15 @@ export default function AppointmentForm({ prefill }) {
             </Field>
             <div className="sm:col-span-2">
               <Field id="f-doctorId" hint="Optional. Visiting days are to be confirmed by the hospital.">
-                <select id="f-doctorId" value={v.doctorId} onChange={set("doctorId")} className={cls()} {...aria("f-doctorId", null, true)}>
+                <select id="f-doctorId" value={v.doctorId} onChange={(e) => {
+                  const doctorId = e.target.value;
+                  const selectedDoctor = doctors.find((d) => String(d.id) === doctorId);
+                  setV((p) => ({
+                    ...p,
+                    doctorId,
+                    department: selectedDoctor?.dept || p.department,
+                  }));
+                }} className={cls()} {...aria("f-doctorId", null, true)}>
                   <option value="">No preference</option>
                   {doctors.filter((d) => !v.department || d.dept === v.department).map((d) => <option key={d.id} value={d.id}>{d.name} ({d.designation})</option>)}
                 </select>
@@ -160,7 +168,7 @@ export default function AppointmentForm({ prefill }) {
             </Field>
             <div className="sm:col-span-2">
               <Field id="f-reason" error={errors.reason} hint={`${v.reason.length}/300. Optional. Please do not include sensitive medical details.`}>
-                <textarea id="f-reason" rows={3} maxLength={320} value={v.reason} onChange={set("reason")} placeholder=" " className={`${cls(errors.reason)} resize-y`} {...aria("f-reason", errors.reason, true)} />
+                <textarea id="f-reason" rows={3} maxLength={300} value={v.reason} onChange={set("reason")} placeholder=" " className={`${cls(errors.reason)} resize-y`} {...aria("f-reason", errors.reason, true)} />
                 <label htmlFor="f-reason" className={lbl}>Reason for visit</label>
               </Field>
             </div>

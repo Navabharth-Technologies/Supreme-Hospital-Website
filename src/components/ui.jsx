@@ -14,7 +14,7 @@ export function Img({ name, alt, sizes = "100vw", eager = false, className = "" 
       height={m.h}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
-      fetchpriority={eager ? "high" : "auto"}
+      fetchPriority={eager ? "high" : "auto"}
       decoding="async"
       className={className}
     />

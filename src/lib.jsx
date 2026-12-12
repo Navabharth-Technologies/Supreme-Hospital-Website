@@ -7,11 +7,13 @@ export const waHref = (number, text) =>
 
 export function srcSetFor(name) {
   const m = images[name];
-  return m.widths.map((w) => `/images/${name}-${w}.webp ${w}w`).join(", ");
+  const base = import.meta.env.BASE_URL;
+  return m.widths.map((w) => `${base}images/${name}-${w}.webp ${w}w`).join(", ");
 }
 export function srcFor(name) {
   const m = images[name];
-  return `/images/${name}-${m.widths[Math.min(1, m.widths.length - 1)]}.webp`;
+  const base = import.meta.env.BASE_URL;
+  return `${base}images/${name}-${m.widths[Math.min(1, m.widths.length - 1)]}.webp`;
 }
 
 /** Splits a string on the PH marker so placeholders render in the highlighted style. */
