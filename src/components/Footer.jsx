@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Mail } from "lucide-react";
-import Logo from "./Logo.jsx";
 import { Container } from "./ui.jsx";
 import { hospital } from "../data/hospital.js";
 import { telHref } from "../lib.jsx";
@@ -20,8 +19,8 @@ export default function Footer({ onBook }) {
     <footer className="on-dark bg-navy-deep text-white">
       <Container className="grid grid-cols-1 gap-10 py-14 md:grid-cols-[1.3fr_1fr_1.3fr]">
         <div>
-          <a href="#top" className="inline-flex rounded-sm" aria-label="Supreme Multi Speciality Hospital home">
-            <Logo onDark />
+          <a href="#top" className="inline-flex rounded-sm text-[20px] font-semibold leading-tight text-white" aria-label="Supreme Multi Speciality Hospital home">
+            Supreme Multi Speciality<br />Hospital
           </a>
           <p className="mt-4 text-[15px] text-white/85">{hospital.tagline}.</p>
           <address className="mt-4 text-[14px] not-italic leading-relaxed text-white/85">{hospital.address.full}</address>
@@ -52,14 +51,10 @@ export default function Footer({ onBook }) {
               href="https://www.navabharathtechnologies.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center rounded-sm bg-white px-2 py-1 transition-opacity hover:opacity-90"
+              className="inline-flex min-h-[44px] items-center text-[13px] font-semibold uppercase tracking-[0.08em] text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-teal-bright"
               aria-label="Visit Navabharath Technologies"
             >
-              <img
-                src={`${import.meta.env.BASE_URL}navabharath-technologies-logo.png`}
-                alt="Navabharath Technologies"
-                className="h-9 w-auto"
-              />
+              NAVABHARATH TECHNOLOGIES
             </a>
           </p>
         </Container>

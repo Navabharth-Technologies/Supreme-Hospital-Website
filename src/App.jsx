@@ -21,31 +21,9 @@ import { Reveal } from "./components/ui.jsx";
 export default function App() {
   const [prefill, setPrefill] = useState(null);
   const [appointmentOpen, setAppointmentOpen] = useState(false);
-  const [applicationReady, setApplicationReady] = useState(false);
   const [introComplete, setIntroComplete] = useState(false);
   const [splashVisible, setSplashVisible] = useState(true);
   const pageRef = useRef(null);
-  const readyToExit = applicationReady && introComplete;
-
-  useEffect(() => {
-    let active = true;
-    const markReady = () => {
-      document.fonts.ready.then(() => {
-        if (active) setApplicationReady(true);
-      });
-    };
-
-    if (document.readyState === "complete") {
-      markReady();
-    } else {
-      window.addEventListener("load", markReady, { once: true });
-    }
-
-    return () => {
-      active = false;
-      window.removeEventListener("load", markReady);
-    };
-  }, []);
 
   useEffect(() => {
     const page = pageRef.current;
@@ -79,7 +57,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence onExitComplete={() => setSplashVisible(false)}>
-        {!readyToExit && splashVisible && (
+        {!introComplete && splashVisible && (
           <LoadingScreen key="loading-screen" onIntroComplete={() => setIntroComplete(true)} />
         )}
       </AnimatePresence>

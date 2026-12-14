@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Container, Img, Reveal, SectionHead } from "./ui.jsx";
-import { stats, gallery } from "../data/hospital.js";
+import { Activity, HeartPulse, Stethoscope, Users } from "lucide-react";
+import { Container, Reveal, SectionHead } from "./ui.jsx";
+import { stats } from "../data/hospital.js";
 
 function useCountUp(target) {
   const ref = useRef(null);
@@ -45,21 +46,47 @@ export default function WhyUs() {
   return (
     <section id="about-us" aria-labelledby="why-title" className="py-16 sm:py-24">
       <Container>
-        <SectionHead index="01" eyebrow="About us" id="why-title" lead="Explore the hospital profile, facilities and consultants through clear, easy-to-find information.">
-          A hospital you can <b>see</b> before you visit.
+        <SectionHead index="01" eyebrow="About us" id="why-title" lead="A general multi-speciality hospital serving families in Dattagalli and Mysuru with coordinated medical care, accessible facilities and experienced consultants.">
+          Complete care, <b>close to home.</b>
         </SectionHead>
+
+        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <div>
+            <p className="text-[19px] leading-8 text-ink">
+              Supreme Multi Speciality Hospital supports patients at every stage of care—from routine
+              consultations and preventive screenings to surgery, emergency treatment and recovery.
+            </p>
+            <p className="mt-5 leading-7 text-muted">
+              Our teams coordinate across departments so patients and families can discuss concerns,
+              complete investigations and continue treatment with clear guidance. We provide a
+              compassionate environment, supported by modern clinical facilities and 24-hour services.
+            </p>
+            <a href="#departments" className="btn-outline mt-7">
+              Explore our departments
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              { icon: Stethoscope, title: "Specialist-led care", text: "Consultations across medicine, surgery, orthopaedics, gynaecology, paediatrics and urology." },
+              { icon: Activity, title: "Diagnostics in one place", text: "Laboratory investigations and imaging support to help consultants make informed decisions." },
+              { icon: HeartPulse, title: "Support through recovery", text: "In-patient beds, monitored observation areas and coordinated post-treatment follow-up." },
+              { icon: Users, title: "Care for every family", text: "Facilities and clinical services for adults, senior citizens, women and children." },
+            ].map(({ icon: Icon, title, text }) => (
+              <article key={title} className="rounded-md border border-line bg-white p-5 shadow-card">
+                <Icon size={24} className="text-teal" aria-hidden="true" />
+                <h3 className="mt-4 text-[17px] font-semibold text-navy">{title}</h3>
+                <p className="mt-2 text-[14px] leading-6 text-muted">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
         <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
           {stats.map((s, i) => <Reveal key={s.label} delay={i * 0.06}><Stat s={s} /></Reveal>)}
         </dl>
         <p className="mt-6 text-[15px] text-muted">Emergency care and pharmacy: open 24/7.</p>
-
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:grid-rows-2">
-          {gallery.map((g, i) => (
-            <Reveal as="li" key={g.img} delay={i * 0.05} className={`overflow-hidden rounded-md border border-line ${g.cls} ${g.cls ? "sm:col-span-2 sm:row-span-2" : ""}`}>
-              <Img name={g.img} alt={g.alt} sizes={g.cls ? "(min-width:640px) 600px, 100vw" : "(min-width:640px) 300px, 50vw"} className="h-full w-full object-cover" />
-            </Reveal>
-          ))}
-        </ul>
       </Container>
     </section>
   );

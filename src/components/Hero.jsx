@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Phone, CalendarCheck, Clock } from "lucide-react";
+import { Phone, CalendarCheck, Clock, Stethoscope, Microscope, Siren } from "lucide-react";
 import { Container, Img } from "./ui.jsx";
 import { hospital } from "../data/hospital.js";
 import { telHref } from "../lib.jsx";
@@ -33,8 +33,24 @@ export default function Hero({ onBook }) {
             <span className="mt-4 block">Caring <b>lives.</b></span>
           </h1>
           <p className="mt-6 max-w-[34rem] text-[18px] leading-relaxed text-muted">
-            Multi-speciality consultations, emergency care and diagnostic support for everyday and urgent healthcare needs.
+            Supreme Multi Speciality Hospital brings general medicine and specialist care together with
+            24-hour emergency support, modern diagnostics and pharmacy services under one roof.
           </p>
+
+          <div className="mt-6 grid max-w-[34rem] gap-2 sm:grid-cols-3">
+            <div className="flex items-center gap-2 border-l-2 border-teal pl-3">
+              <Stethoscope size={17} className="shrink-0 text-teal" aria-hidden="true" />
+              <span className="text-[13px] font-medium text-ink">Specialist consultations</span>
+            </div>
+            <div className="flex items-center gap-2 border-l-2 border-teal pl-3">
+              <Microscope size={17} className="shrink-0 text-teal" aria-hidden="true" />
+              <span className="text-[13px] font-medium text-ink">Laboratory diagnostics</span>
+            </div>
+            <div className="flex items-center gap-2 border-l-2 border-emergency pl-3">
+              <Siren size={17} className="shrink-0 text-emergency" aria-hidden="true" />
+              <span className="text-[13px] font-medium text-ink">Emergency care 24/7</span>
+            </div>
+          </div>
 
           <div className="mt-8 grid grid-cols-2 gap-3 sm:max-w-[34rem]">
             <a href={telHref(hospital.emergency.tel)} className="btn-emergency min-h-[56px] flex-col !gap-0.5 px-3 text-center leading-tight">

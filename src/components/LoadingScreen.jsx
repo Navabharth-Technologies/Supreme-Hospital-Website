@@ -21,20 +21,20 @@ export default function LoadingScreen({ onIntroComplete }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.65, ease: "easeInOut" }}
+      transition={{ duration: 0.35, ease: "easeInOut" }}
     >
       <div className="loading-screen__panels" aria-hidden="true">
         <motion.div
           className="loading-screen__panel loading-screen__panel--left"
           initial={{ x: "0%" }}
           animate={{ x: splitStarted ? "-100%" : "0%" }}
-          transition={{ duration: 0.75, ease: [0.7, 0, 0.3, 1] }}
+          transition={{ duration: 0.35, ease: [0.7, 0, 0.3, 1] }}
         />
         <motion.div
           className="loading-screen__panel loading-screen__panel--right"
           initial={{ x: "0%" }}
           animate={{ x: splitStarted ? "100%" : "0%" }}
-          transition={{ duration: 0.75, ease: [0.7, 0, 0.3, 1] }}
+          transition={{ duration: 0.35, ease: [0.7, 0, 0.3, 1] }}
           onAnimationComplete={finishSplit}
         />
       </div>
@@ -64,7 +64,7 @@ export default function LoadingScreen({ onIntroComplete }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: [0, 1, 1, 1, 1, 0, 0] }}
           transition={{
-            duration: 8,
+            duration: 3.25,
             times: [0, 0.12, 0.375, 0.42, 0.625, 0.66, 1],
             ease: "easeInOut",
           }}
@@ -76,7 +76,7 @@ export default function LoadingScreen({ onIntroComplete }) {
             className="loading-screen__emblem"
             initial={{ opacity: 0, scale: 0.4 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 3, ease: [0.2, 0.75, 0.25, 1] }}
+            transition={{ duration: 1.2, ease: [0.2, 0.75, 0.25, 1] }}
           >
             <img
               src={`${import.meta.env.BASE_URL}supreme-hospital-emblem.png`}
@@ -97,8 +97,8 @@ export default function LoadingScreen({ onIntroComplete }) {
               y: ["0vh", "0vh", "0vh", "0vh", "-18vh", "-18vh", "-18vh"],
             }}
             transition={{
-              duration: 10.4,
-              times: [0, 0.2885, 0.3231, 0.4808, 0.7692, 0.9615, 1],
+              duration: 3.25,
+              times: [0, 0.12, 0.17, 0.48, 0.76, 0.92, 1],
               ease: "easeInOut",
             }}
             onAnimationComplete={beginSplit}
@@ -116,15 +116,15 @@ export default function LoadingScreen({ onIntroComplete }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: [0, 0, 1, 1, 1, 0] }}
         transition={{
-          duration: 10.4,
-          times: [0, 0.2885, 0.3231, 0.4808, 0.9615, 1],
+          duration: 3.25,
+          times: [0, 0.12, 0.17, 0.48, 0.92, 1],
           ease: "easeInOut",
         }}
       >
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: [0, 0, 1] }}
-          transition={{ duration: 3.36, times: [0, 0.89, 1], ease: "easeOut" }}
+          transition={{ duration: 1, times: [0, 0.5, 1], ease: "easeOut" }}
         >
           Preparing Your Healthcare Experience...
         </motion.p>
