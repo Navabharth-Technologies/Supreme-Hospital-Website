@@ -44,13 +44,16 @@ export default function Footer({ onBook }) {
         </form>
       </Container>
       <div className="border-t border-white/15">
-        <Container className="space-y-3 py-6 text-[13px] leading-relaxed text-white/80">
-          <p className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <span>© {new Date().getFullYear()} Supreme Multi Speciality Hospital</span>
+        <Container className="flex flex-wrap items-center justify-between gap-3 py-5 text-[13px] leading-relaxed text-white/80">
+          <p>© {new Date().getFullYear()} Supreme Multi Speciality Hospital</p>
+          <p className="flex items-center gap-2 whitespace-nowrap">
+            <span>Powered By</span>
             <a
-              href="#top"
+              href="https://www.navabharathtechnologies.com/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center rounded-sm bg-white px-2 py-1 transition-opacity hover:opacity-90"
-              aria-label="Return to the home section"
+              aria-label="Visit Navabharath Technologies"
             >
               <img
                 src={`${import.meta.env.BASE_URL}navabharath-technologies-logo.png`}
