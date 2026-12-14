@@ -11,6 +11,7 @@ const links = [
   { href: "#journey", label: "Your visit" },
   { href: "#insurance", label: "Insurance" },
   { href: "#packages", label: "Packages" },
+  { href: "#gallery", label: "Gallery" },
   { href: "#reviews", label: "Reviews" },
   { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },

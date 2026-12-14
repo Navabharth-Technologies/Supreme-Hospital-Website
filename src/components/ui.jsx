@@ -38,9 +38,9 @@ export function Reveal({ children, className = "", delay = 0, as = "div", ...pro
   );
 }
 
-export function SectionHead({ index, eyebrow, id, children, lead }) {
+export function SectionHead({ index, eyebrow, id, children, lead, className = "" }) {
   return (
-    <header className="mb-10 max-w-3xl md:mb-14">
+    <header className={`mb-10 max-w-3xl md:mb-14 ${className}`}>
       <p className="eyebrow">
         <span className="tabular-nums">{index}</span>
         <span aria-hidden="true">/</span>

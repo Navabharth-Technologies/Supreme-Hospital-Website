@@ -9,6 +9,7 @@ import WhyUs from "./components/WhyUs.jsx";
 import Journey from "./components/Journey.jsx";
 import Insurance from "./components/Insurance.jsx";
 import Packages from "./components/Packages.jsx";
+import Gallery from "./components/Gallery.jsx";
 import Reviews from "./components/Reviews.jsx";
 import FAQ from "./components/FAQ.jsx";
 import AppointmentForm from "./components/AppointmentForm.jsx";
@@ -72,6 +73,7 @@ export default function App() {
           <Reveal><Journey /></Reveal>
           <Reveal><Insurance /></Reveal>
           <Reveal><Packages onBook={onBook} /></Reveal>
+          <Reveal><Gallery /></Reveal>
           <Reveal><Reviews /></Reveal>
           <Reveal><FAQ /></Reveal>
           <AppointmentForm prefill={prefill} open={appointmentOpen} onClose={() => setAppointmentOpen(false)} />
