@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Phone, CalendarCheck, Clock } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Container, Img } from "./ui.jsx";
 import { hospital } from "../data/hospital.js";
 import { telHref } from "../lib.jsx";
@@ -17,6 +16,7 @@ const heroImages = [
 
 export default function Hero({ onBook }) {
   const [activeImage, setActiveImage] = useState(0);
+  const [imageShimmered, setImageShimmered] = useState(false);
   const moveImage = (direction) => {
     setActiveImage((current) => (current + direction + heroImages.length) % heroImages.length);
   };
@@ -25,7 +25,7 @@ export default function Hero({ onBook }) {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative min-h-screen pt-[68px]">
       <Container className="grid min-h-[calc(100svh-68px)] items-center gap-10 py-10 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-12">
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: "easeOut" }}>
+        <div>
           <p className="eyebrow">Dattagalli, Mysuru</p>
           <h1 id="hero-title" className="display mt-5 text-[clamp(2.6rem,10vw,5.6rem)]">
             <span className="block text-[0.34em] font-semibold uppercase tracking-[0.12em] text-teal">Supreme</span>
@@ -48,46 +48,36 @@ export default function Hero({ onBook }) {
           <p className="mt-4 flex items-center gap-2 text-[14px] text-muted">
             <Clock size={16} className="text-teal" aria-hidden="true" /> Emergency and pharmacy open 24/7
           </p>
-        </motion.div>
+        </div>
 
         <div className="relative w-full">
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 0.12 }}
-            className="relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-paper shadow-lift lg:aspect-auto lg:h-[min(68svh,720px)]"
+          <div
+            className="hero-image-card group relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-paper shadow-lift lg:aspect-auto lg:h-[min(68svh,720px)]"
+            data-shimmered={imageShimmered ? "true" : undefined}
+            onPointerEnter={() => setImageShimmered(true)}
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={image.name}
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -24 }}
-                transition={{ duration: 0.35, ease: "easeOut" }}
-                className="absolute inset-0"
-              >
-                <Img
-                  name={image.name}
-                  eager={activeImage === 0}
-                  sizes="(min-width:1024px) 50vw, 100vw"
-                  alt={image.alt}
-                  className="h-full w-full object-cover"
-                />
-              </motion.div>
-            </AnimatePresence>
+            <div key={image.name} className="absolute inset-0">
+              <Img
+                name={image.name}
+                eager={activeImage === 0}
+                sizes="(min-width:1024px) 50vw, 100vw"
+                alt={image.alt}
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] group-focus-within:scale-[1.03] motion-reduce:transition-none"
+              />
+            </div>
             <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 via-navy/40 to-transparent px-4 pb-4 pt-12 text-[14px] font-medium text-white sm:px-5 sm:text-[15px]" aria-live="polite">
               {image.label}
             </p>
-            <button type="button" onClick={() => moveImage(-1)} aria-label="Previous hospital photo" className="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-navy/75 text-2xl leading-none text-white shadow-card hover:bg-navy">
+            <button type="button" onClick={() => moveImage(-1)} aria-label="Previous hospital photo" className="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-navy/75 text-2xl leading-none text-white shadow-card transition-transform duration-200 hover:scale-105 hover:bg-navy active:scale-95 motion-reduce:transition-none">
               <span aria-hidden="true">&lsaquo;</span>
             </button>
-            <button type="button" onClick={() => moveImage(1)} aria-label="Next hospital photo" className="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-navy/75 text-2xl leading-none text-white shadow-card hover:bg-navy">
+            <button type="button" onClick={() => moveImage(1)} aria-label="Next hospital photo" className="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-navy/75 text-2xl leading-none text-white shadow-card transition-transform duration-200 hover:scale-105 hover:bg-navy active:scale-95 motion-reduce:transition-none">
               <span aria-hidden="true">&rsaquo;</span>
             </button>
             <div className="absolute right-3 top-3 rounded-sm bg-navy/80 px-2.5 py-1 text-[12px] font-medium text-white" aria-label={`Photo ${activeImage + 1} of ${heroImages.length}`}>
               {activeImage + 1} / {heroImages.length}
             </div>
-          </motion.div>
+          </div>
         </div>
       </Container>
     </section>

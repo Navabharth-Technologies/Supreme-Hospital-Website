@@ -1,0 +1,282 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  place-items: center;
+  padding: 2rem 1.25rem calc(6.5rem + env(safe-area-inset-bottom));
+  color: #f7fbff;
+  background: transparent;
+  isolation: isolate;
+}
+
+.loading-screen__panels {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.loading-screen__panel {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  background-image: linear-gradient(145deg, #07142b 0%, #0b1b39 50%, #08152d 100%);
+  background-position-y: center;
+  background-size: 200% 100%;
+  will-change: transform;
+}
+
+.loading-screen__panel--left {
+  left: 0;
+  background-position-x: left;
+}
+
+.loading-screen__panel--right {
+  right: 0;
+  background-position-x: right;
+}
+
+.loading-screen__light {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: min(76vw, 38rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(38, 121, 190, .2), rgba(27, 85, 151, .08) 40%, transparent 70%);
+  filter: blur(12px);
+  transform: translate(-50%, -58%);
+}
+
+.loading-screen__particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.loading-screen__content {
+  position: absolute;
+  inset: 0;
+}
+
+.loading-screen__orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: clamp(13rem, 44vw, 18rem);
+  aspect-ratio: 1;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.loading-screen__ring {
+  position: absolute;
+  border: 1px solid rgba(187, 224, 255, .16);
+  border-radius: 50%;
+}
+
+.loading-screen__ring::after {
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d7f3ff;
+  box-shadow: 0 0 8px 2px rgba(106, 202, 255, .8), 0 0 20px 4px rgba(54, 153, 235, .42);
+  content: "";
+}
+
+.loading-screen__ring--outer {
+  inset: 0;
+  border-right-color: rgba(99, 185, 241, .48);
+  animation: loading-ring-rotate 24s linear infinite;
+}
+
+.loading-screen__ring--middle {
+  inset: 9%;
+  border-top-color: rgba(136, 207, 255, .42);
+  animation: loading-ring-rotate-reverse 18s linear infinite;
+}
+
+.loading-screen__ring--middle::after {
+  width: 4px;
+  height: 4px;
+  background: #8ddfff;
+}
+
+.loading-screen__ring--inner {
+  inset: 20%;
+  border-bottom-color: rgba(110, 195, 249, .33);
+  animation: loading-ring-rotate 30s linear infinite;
+}
+
+.loading-screen__ring--inner::after {
+  width: 3px;
+  height: 3px;
+  background: #b7eeff;
+}
+
+.loading-screen__emblem {
+  display: grid;
+  width: clamp(7rem, 50vw, 13rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  place-items: center;
+  filter: drop-shadow(0 0 12px rgba(83, 211, 222, .27));
+}
+
+.loading-screen__emblem-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 28px rgba(93, 202, 241, .16);
+}
+
+.loading-screen__wordmark-position {
+  position: absolute;
+  top: calc(50% + 18vh);
+  left: 50%;
+  width: calc(100vw - 2rem);
+  transform: translate(-50%, -50%);
+}
+
+.loading-screen__wordmark {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  margin-inline: auto;
+  transform-origin: center center;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.loading-screen__supreme {
+  color: #31cadb;
+  font-size: clamp(1.7rem, 8vw, 3rem);
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.1;
+  text-shadow: 0 0 24px rgba(49, 202, 219, .28);
+}
+
+.loading-screen__hospital-name {
+  color: #b7d0ff;
+  font-size: clamp(.95rem, 4vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: .015em;
+  text-shadow: 0 0 18px rgba(149, 183, 255, .2);
+}
+
+.loading-screen__tagline {
+  margin-top: .15rem;
+  color: rgba(245, 249, 255, .9);
+  font-size: clamp(.9rem, 3.5vw, 1.1rem);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.loading-screen__progress {
+  position: absolute;
+  right: max(1.5rem, env(safe-area-inset-right));
+  bottom: calc(2rem + env(safe-area-inset-bottom));
+  left: max(1.5rem, env(safe-area-inset-left));
+  width: min(100% - 3rem, 22rem);
+  margin-inline: auto;
+  color: rgba(207, 226, 247, .7);
+  font-size: .75rem;
+  letter-spacing: .045em;
+  text-align: center;
+}
+
+.loading-screen__progress p {
+  margin-bottom: .85rem;
+}
+
+.loading-screen__track {
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(186, 218, 246, .17);
+}
+
+.loading-screen__track span {
+  display: block;
+  width: 34%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #168b9a, #70d7e8 55%, #c3f4ff);
+  box-shadow: 0 0 12px rgba(105, 213, 238, .62);
+  animation: loading-progress 1.8s cubic-bezier(.55, .08, .45, .92) infinite;
+}
+
+.loading-screen__particles span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(185, 226, 255, .72);
+  box-shadow: 0 0 10px 2px rgba(92, 176, 236, .35);
+  animation: loading-particle-float 5s ease-in-out infinite alternate;
+}
+
+.loading-screen__particles span:nth-child(1) { top: 24%; left: 22%; }
+.loading-screen__particles span:nth-child(2) { top: 31%; right: 19%; animation-delay: -1.7s; }
+.loading-screen__particles span:nth-child(3) { top: 67%; left: 17%; animation-delay: -2.4s; }
+.loading-screen__particles span:nth-child(4) { top: 72%; right: 23%; animation-delay: -.8s; }
+.loading-screen__particles span:nth-child(5) { top: 17%; right: 37%; width: 2px; height: 2px; animation-delay: -3.2s; }
+
+@keyframes loading-ring-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loading-ring-rotate-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes loading-progress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(330%); }
+}
+
+@keyframes loading-particle-float {
+  from { opacity: .25; transform: translate3d(0, 5px, 0); }
+  to { opacity: .8; transform: translate3d(5px, -7px, 0); }
+}
+
+@media (max-width: 380px) {
+  .loading-screen__orbit { width: 11.5rem; }
+  .loading-screen__wordmark-position { width: calc(100vw - 1rem); }
+  .loading-screen__hospital-name { font-size: .9rem; }
+}
+
+@media (max-height: 650px) {
+  .loading-screen__progress { bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen__ring,
+  .loading-screen__particles span,
+  .loading-screen__track span {
+    animation: none;
+  }
+
+  .loading-screen__track span {
+    width: 100%;
+    opacity: .55;
+    transform: none;
+  }
+}
