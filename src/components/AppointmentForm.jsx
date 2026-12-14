@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Mail, MessageCircle, AlertCircle, CheckCircle2, X, Phone } from "lucide-react";
-import { hospital, doctors, departments } from "../data/hospital.js";
+import { hospital, doctors, doctorDepartments } from "../data/hospital.js";
 import { telHref, waHref } from "../lib.jsx";
 
 const todayStr = () => {
@@ -9,7 +9,8 @@ const todayStr = () => {
   return d.toISOString().slice(0, 10);
 };
 const initial = { name: "", phone: "", email: "", doctorId: "", department: "", date: "", time: "", reason: "", consent: false };
-const specialities = departments.filter((d) => !d.facility && d.featured !== "pharmacy");
+const specialities = doctorDepartments;
+const firstDoctorFor = (departmentId) => doctors.find((doctor) => doctor.dept === departmentId);
 
 function validate(v) {
   const e = {};
@@ -27,13 +28,13 @@ function validate(v) {
 
 function buildSummary(v) {
   const doc = doctors.find((d) => String(d.id) === String(v.doctorId));
-  const dept = departments.find((d) => d.id === v.department);
+  const dept = doctorDepartments.find((d) => d.id === v.department);
   return [
     "APPOINTMENT REQUEST (not confirmed)",
     `Patient name: ${v.name.trim()}`,
     `Phone: ${v.phone.trim()}`,
     v.email ? `Email: ${v.email.trim()}` : null,
-    `Doctor: ${doc ? `${doc.name} (${doc.designation})` : "No preference"}`,
+    `Doctor: ${doc ? doc.name : "No preference"}`,
     `Speciality: ${dept ? dept.name : "Not specified"}`,
     `Preferred date: ${v.date}`,
     `Preferred time: ${v.time}`,
@@ -76,10 +77,15 @@ export default function AppointmentForm({ prefill, open, onClose }) {
 
   useEffect(() => {
     if (!prefill) return;
-    setV((p) => ({
-      ...p,
-      ...(prefill.doctorId ? { doctorId: String(prefill.doctorId), department: doctors.find((d) => d.id === prefill.doctorId)?.dept || p.department } : {}),
-      ...(prefill.department ? { department: prefill.department, doctorId: "" } : {}),
+    const selectedDoctor = doctors.find((doctor) => String(doctor.id) === String(prefill.doctorId));
+    const departmentId = selectedDoctor?.dept || prefill.department;
+    const defaultDoctor = selectedDoctor || (departmentId ? firstDoctorFor(departmentId) : null);
+    setV((previous) => ({
+      ...previous,
+      ...(departmentId ? {
+        department: departmentId,
+        doctorId: defaultDoctor ? String(defaultDoctor.id) : "",
+      } : {}),
       ...(prefill.reason ? { reason: prefill.reason } : {}),
     }));
   }, [prefill]);
@@ -148,14 +154,22 @@ export default function AppointmentForm({ prefill, open, onClose }) {
               <label htmlFor="f-email" className={lbl}>Email</label>
             </Field>
             <Field id="f-department" hint="Optional">
-              <select id="f-department" value={v.department} onChange={(e) => setV((p) => ({ ...p, department: e.target.value, doctorId: "" }))} className={cls()} {...aria("f-department", null, true)}>
+              <select id="f-department" value={v.department} onChange={(event) => {
+                const department = event.target.value;
+                const firstDoctor = department ? firstDoctorFor(department) : null;
+                setV((previous) => ({
+                  ...previous,
+                  department,
+                  doctorId: firstDoctor ? String(firstDoctor.id) : "",
+                }));
+              }} className={cls()} {...aria("f-department", null, true)}>
                 <option value="">Any / not sure</option>
                 {specialities.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
               </select>
               <label htmlFor="f-department" className="pointer-events-none absolute left-3.5 top-2 text-[12px] font-medium text-muted">Speciality</label>
             </Field>
             <div className="sm:col-span-2 lg:col-span-1">
-              <Field id="f-doctorId" hint="Optional. The hospital team will confirm the consultant's availability.">
+              <Field id="f-doctorId" hint="A department preselects its first listed doctor. Choose another from the list if needed.">
                 <select id="f-doctorId" value={v.doctorId} onChange={(e) => {
                   const doctorId = e.target.value;
                   const selectedDoctor = doctors.find((d) => String(d.id) === doctorId);
@@ -166,7 +180,7 @@ export default function AppointmentForm({ prefill, open, onClose }) {
                   }));
                 }} className={cls()} {...aria("f-doctorId", null, true)}>
                   <option value="">No preference</option>
-                  {doctors.filter((d) => !v.department || d.dept === v.department).map((d) => <option key={d.id} value={d.id}>{d.name} ({d.designation})</option>)}
+                  {doctors.filter((d) => !v.department || d.dept === v.department).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
                 </select>
                 <label htmlFor="f-doctorId" className="pointer-events-none absolute left-3.5 top-2 text-[12px] font-medium text-muted">Preferred doctor</label>
               </Field>

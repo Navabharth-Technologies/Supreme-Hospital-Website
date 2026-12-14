@@ -70,8 +70,8 @@
   top: 50%;
   left: 50%;
   display: grid;
-  width: clamp(13rem, 44vw, 18rem);
-  aspect-ratio: 1;
+  width: min(88vw, 38rem);
+  aspect-ratio: 2.025;
   place-items: center;
   transform: translate(-50%, -50%);
 }
@@ -126,10 +126,9 @@
 
 .loading-screen__emblem {
   display: grid;
-  width: clamp(7rem, 50vw, 13rem);
-  aspect-ratio: 1;
+  width: min(76vw, 34rem);
+  aspect-ratio: 2.025;
   overflow: hidden;
-  border-radius: 50%;
   place-items: center;
   filter: drop-shadow(0 0 12px rgba(83, 211, 222, .27));
 }
@@ -138,9 +137,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 28px rgba(93, 202, 241, .16);
+  object-fit: contain;
 }
 
 .loading-screen__wordmark-position {
@@ -162,23 +159,6 @@
   transform-origin: center center;
   white-space: nowrap;
   text-align: center;
-}
-
-.loading-screen__supreme {
-  color: #31cadb;
-  font-size: clamp(1.7rem, 8vw, 3rem);
-  font-weight: 700;
-  letter-spacing: .08em;
-  line-height: 1.1;
-  text-shadow: 0 0 24px rgba(49, 202, 219, .28);
-}
-
-.loading-screen__hospital-name {
-  color: #b7d0ff;
-  font-size: clamp(.95rem, 4vw, 1.4rem);
-  font-weight: 600;
-  letter-spacing: .015em;
-  text-shadow: 0 0 18px rgba(149, 183, 255, .2);
 }
 
 .loading-screen__tagline {
@@ -258,9 +238,7 @@
 }
 
 @media (max-width: 380px) {
-  .loading-screen__orbit { width: 11.5rem; }
   .loading-screen__wordmark-position { width: calc(100vw - 1rem); }
-  .loading-screen__hospital-name { font-size: .9rem; }
 }
 
 @media (max-height: 650px) {

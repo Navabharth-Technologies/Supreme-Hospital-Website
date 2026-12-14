@@ -25,46 +25,75 @@ export const hospital = {
   ambulance: "Call emergency support for ambulance assistance",
 };
 
-/* Doctors: names, designations, qualifications and KMC numbers EXACTLY as supplied. */
-export const doctors = [
-  { id: 1, name: "Dr Vijay Kumar R", designation: "Consultant Urologist / MD", qualifications: "MBBS, MS, DNB", kmc: "59376", dept: "urology" },
-  { id: 2, name: "Dr Pushpalatha N", designation: "Consultant Gynaecologist", qualifications: "MBBS, DGO, DNB", kmc: "68759", dept: "gynaecology" },
-  { id: 3, name: "Dr Gopi H G", designation: "Consultant Orthopaedic", qualifications: "MBBS, D.ortho, DNB", kmc: "112467", dept: "orthopaedics" },
-  { id: 4, name: "Dr Yogesh", designation: "Consultant Paediatrician", qualifications: "MBBS, MD Paediatrics, Fellowship in Neonatology (IAP)", kmc: "91703", dept: "paediatrics" },
-  { id: 5, name: "Dr Chethan", designation: "Consultant Paediatrician", qualifications: "MBBS, DCH", kmc: "Registration details available at reception", dept: "paediatrics" },
-  { id: 6, name: "Dr Smitha M", designation: "Consultant Paediatrician", qualifications: "MBBS, MD", kmc: "115742", dept: "paediatrics" },
-  { id: 7, name: "Dr Manasa", designation: "Consultant Paediatrician Neuro physician", qualifications: "MBBS, MD (Pediatric)", kmc: "109948", dept: "paediatrics" },
-  { id: 8, name: "Dr Jagadeesh", designation: "Consultant Paediatrician", qualifications: "MBBS, DCH", kmc: "88010", dept: "paediatrics" },
-  { id: 9, name: "Dr Giridhar B R", designation: "Consultant General surgeon", qualifications: "MBBS, MS (Pgimer)", kmc: "35629", dept: "general-surgery" },
-  { id: 10, name: "Dr Deesak", designation: "General Medicine physician", qualifications: "MBBS, MD (General Medicine)", kmc: "94145", dept: "general-medicine" },
-  { id: 11, name: "Dr Dilip D K", designation: "Surgical Gastroenterologist", qualifications: "MBBS, MS general surgery, DNB surgical gastroenterology", kmc: "100509", dept: "surgical-gastroenterology" },
-  { id: 12, name: "Dr Monish Kumar HR", designation: "General Medicine physician", qualifications: "MBBS, MD (General Medicine)", kmc: "99585", dept: "general-medicine" },
-  // Supplied exactly as "Dr Chethan, Hepatologist | Consultant Radiologist" - not corrected. Confirm with the hospital.
-  { id: 13, name: "Dr Chethan, Hepatologist", designation: "Consultant Radiologist", qualifications: "MBBS, DMRD, DNB (Radiology)", kmc: "90037", dept: "radiology" },
-  { id: 14, name: "Dr Shwetha Acharya", designation: "Consultant Anaesthesiologist", qualifications: "MBBS, MD", kmc: "114339", dept: "anaesthesiology" },
-  { id: 15, name: "Dr Ninad Varghese", designation: "Consultant Emergency Medicine physician / DMS", qualifications: "MBBS, MEM", kmc: "MAH 2019 0001083 KTK", dept: "emergency" },
-].map((d) => ({ ...d, experience: "Experience details available at reception", visitingDays: "By prior appointment" }));
+export const doctorDepartments = [
+  { id: "urology-and-andrology", name: "Urology & Andrology" },
+  { id: "obg-fertility-medicine", name: "OBG & Fertility Medicine" },
+  { id: "paediatrics-neonatology", name: "Paediatrics & Neonatology" },
+  { id: "orthopaedics", name: "Orthopaedics" },
+  { id: "neurosurgery", name: "Neurosurgery" },
+  { id: "neurology", name: "Neurology" },
+  { id: "paediatric-neurology", name: "Paediatric Neurology" },
+  { id: "plastic-reconstructive-surgery", name: "Plastic & Reconstructive Surgery" },
+  { id: "ent", name: "ENT" },
+  { id: "general-surgery", name: "General Surgery" },
+  { id: "internal-medicine", name: "Internal Medicine" },
+  { id: "anaesthesia-critical-care", name: "Anaesthesia & Critical Care" },
+  { id: "medical-gastroenterology", name: "Medical Gastroenterology" },
+  { id: "surgical-gastroenterology", name: "Surgical Gastroenterology" },
+  { id: "radiology", name: "Radiology" },
+  { id: "dermatology", name: "Dermatology" },
+  { id: "endocrinology", name: "Endocrinology" },
+  { id: "emergency-medicine", name: "Emergency Medicine" },
+];
 
-/* Departments: derived from the supplied doctor list, plus facilities visible in supplied photos. */
+export const doctors = [
+  { id: 1, name: "DR. VIJAYA KUMAR R", dept: "urology-and-andrology" },
+  { id: 2, name: "DR. PUSHPALATHA N", dept: "obg-fertility-medicine" },
+  { id: 3, name: "DR. AISHWARYA MN", dept: "obg-fertility-medicine" },
+  { id: 4, name: "DR. YOGESH R", dept: "paediatrics-neonatology" },
+  { id: 5, name: "DR. JAGADEESH", dept: "paediatrics-neonatology" },
+  { id: 6, name: "DR. SMITHA M", dept: "paediatrics-neonatology" },
+  { id: 7, name: "DR. CHETHAN", dept: "paediatrics-neonatology" },
+  { id: 8, name: "DR. GOPI H G", dept: "orthopaedics" },
+  { id: 9, name: "DR. ARJUN A", dept: "orthopaedics" },
+  { id: 10, name: "DR. HARSHA HULIYAPPA", dept: "neurosurgery" },
+  { id: 11, name: "DR. VINAYAK KADLIMATTI", dept: "neurosurgery" },
+  { id: 12, name: "DR. MANASA C", dept: "paediatric-neurology" },
+  { id: 13, name: "DR. ABHILASH", dept: "plastic-reconstructive-surgery" },
+  { id: 14, name: "DR. DEEPAK NAIK P", dept: "general-surgery" },
+  { id: 15, name: "DR. GIRIDHARAN B R", dept: "general-surgery" },
+  { id: 16, name: "DR. GIRIDHAR M", dept: "general-surgery" },
+  { id: 17, name: "DR. HEMANTH KUMAR H R", dept: "internal-medicine" },
+  { id: 18, name: "DR. DEEPAK B", dept: "internal-medicine" },
+  { id: 19, name: "DR. SHIRISH ADHIKARI", dept: "anaesthesia-critical-care" },
+  { id: 20, name: "DR. SWATHI S", dept: "anaesthesia-critical-care" },
+  { id: 21, name: "DR. DILIP D K", dept: "surgical-gastroenterology" },
+  { id: 22, name: "DR. CHETHAN HOLEPPAGOL", dept: "radiology" },
+  { id: 23, name: "DR SHIVALI V KAMATH", dept: "radiology", qualifications: "mbbs, md, dnb" },
+  { id: 24, name: "DR. NIBIN VARGHESE", dept: "emergency-medicine" },
+];
+
+const departmentImages = {
+  "paediatrics-neonatology": {
+    img: "consultation-room",
+    alt: "Consultation room with examination couch",
+  },
+};
+
 export const departments = [
+  ...doctorDepartments.map((department, index) => ({
+    ...department,
+    ...departmentImages[department.id],
+    more: index >= 8,
+  })),
   { id: "pharmacy", name: "Pharmacy", img: "pharmacy", alt: "Pharmacy counter with medicine shelves", featured: "pharmacy", note: "Pharmacy open 24/7." },
-  { id: "paediatrics", name: "Paediatrics", img: "consultation-room", alt: "Consultation room with examination couch", note: "Neonatology (IAP) and paediatric neurology." },
   { id: "laboratory", name: "Laboratory", img: "laboratory", alt: "Laboratory analyser in the hospital laboratory", more: true, facility: true, note: "Routine blood, urine and diagnostic testing" },
   { id: "operation-theatre", name: "Operation Theatre", img: "operation-theatre", alt: "Operation theatre with surgical table and lights", more: true, facility: true, note: "Modern surgical suite with anaesthesia support" },
   { id: "recovery", name: "Recovery", img: "recovery-area", alt: "Recovery area with monitoring equipment", more: true, facility: true, note: "Monitored recovery area with trained nursing support" },
-  { id: "orthopaedics", name: "Orthopaedics" },
-  { id: "gynaecology", name: "Gynaecology" },
-  { id: "urology", name: "Urology" },
-  // revealed by "View all specialities"
-  { id: "general-medicine", name: "General Medicine", more: true },
-  { id: "general-surgery", name: "General Surgery", more: true },
-  { id: "surgical-gastroenterology", name: "Surgical Gastroenterology", more: true },
-  { id: "radiology", name: "Radiology", more: true },
-  { id: "anaesthesiology", name: "Anaesthesiology", more: true },
 ];
 
 export const stats = [
-  { label: "Consultants listed on this site", value: 15, note: "Not the total number of doctors at the hospital." },
+  { label: "Consultants listed on this site", value: 24, note: "Not the total number of doctors at the hospital." },
   { label: "Emergency support, hours", value: 24, note: "Round-the-clock emergency care." },
   { label: "Pharmacy, days a week", value: 7, note: "Open every day." },
   { label: "Hospital location", value: 1, note: "Dattagalli, Mysuru." },

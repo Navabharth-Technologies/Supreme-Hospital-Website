@@ -9,7 +9,11 @@ function DeptCard({ d, onBook, index }) {
   const isEmergency = d.featured === "emergency";
   const dark = isEmergency;
   const consultantLine =
-    docs.length > 0 ? `${docs.length} consultant${docs.length > 1 ? "s" : ""} listed` : d.featured === "pharmacy" || d.facility ? null : null;
+    docs.length > 0
+      ? `${docs.length} consultant${docs.length > 1 ? "s" : ""} listed`
+      : !d.facility && d.featured !== "pharmacy"
+        ? "No doctor currently listed"
+        : null;
 
   return (
     <Reveal as="article" delay={Math.min(index * 0.05, 0.2)} className="group flex h-[280px] flex-col overflow-hidden rounded-md border border-line bg-white shadow-card hover-lift">
@@ -39,10 +43,12 @@ function DeptCard({ d, onBook, index }) {
             <a href={telHref(hospital.landline.tel)} className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-medium text-teal hover:underline">
               <Phone size={16} aria-hidden="true" /> Call {hospital.landline.display}
             </a>
-          ) : (
+          ) : docs.length > 0 ? (
             <a href="#appointment" onClick={(event) => { event.preventDefault(); onBook({ department: d.id }); }} className="inline-flex min-h-[44px] items-center gap-1 text-[15px] font-medium text-teal hover:underline">
               Book this speciality <ArrowUpRight size={16} aria-hidden="true" />
             </a>
+          ) : (
+            null
           )}
         </div>
       </div>
@@ -52,11 +58,11 @@ function DeptCard({ d, onBook, index }) {
 
 export default function Departments({ onBook }) {
   const [all, setAll] = useState(false);
-  const shown = departments.filter((d) => all || !d.more || d.img);
+  const shown = departments.filter((department) => all || !department.more || department.img);
   return (
     <section id="departments" aria-labelledby="dept-title" className="py-16 sm:py-24">
       <Container>
-        <SectionHead index="02" eyebrow="Departments" id="dept-title" lead="Specialities are listed from our supplied consultant roster. Facilities shown are those in our own photographs.">
+        <SectionHead index="02" eyebrow="Departments" id="dept-title" lead="Explore specialist departments, facilities and the consultants currently listed for each specialty.">
           Specialist care, <b>round the clock</b> where it matters most.
         </SectionHead>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

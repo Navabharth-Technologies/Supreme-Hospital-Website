@@ -25,8 +25,8 @@ supreme-hospital/
 ├─ index.html              meta, preload of hero image, Hospital JSON-LD
 ├─ package.json, vite.config.js, tailwind.config.js, postcss.config.js
 ├─ public/
-│  ├─ favicon.svg
-│  └─ images/              responsive WebP (480/800/1200) + building-sign 595/1190
+│  ├─ supreme-hospital-logo.png  hospital logo and favicon
+│  ├─ images/              responsive WebP (480/800/1200) + building-sign 595/1190
 └─ src/
    ├─ main.jsx, App.jsx, index.css, lib.js
    ├─ data/hospital.js     ALL content (single source of truth)

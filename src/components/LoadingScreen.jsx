@@ -79,8 +79,8 @@ export default function LoadingScreen({ onIntroComplete }) {
             transition={{ duration: 1.2, ease: [0.2, 0.75, 0.25, 1] }}
           >
             <img
-              src={`${import.meta.env.BASE_URL}supreme-hospital-emblem.png`}
-              alt="Supreme Hospital emblem"
+              src={`${import.meta.env.BASE_URL}supreme-hospital-logo.png`}
+              alt="Supreme Multi Speciality Hospital"
               className="loading-screen__emblem-image"
             />
           </motion.div>
@@ -89,7 +89,7 @@ export default function LoadingScreen({ onIntroComplete }) {
         <div className="loading-screen__wordmark-position">
           <motion.div
             className="loading-screen__wordmark"
-            aria-label="Supreme Multi Speciality Hospital. Caring lives."
+            aria-label="Caring lives."
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{
               opacity: [0, 0, 1, 1, 1, 1, 0],
@@ -103,8 +103,6 @@ export default function LoadingScreen({ onIntroComplete }) {
             }}
             onAnimationComplete={beginSplit}
           >
-            <span className="loading-screen__supreme" aria-hidden="true">SUPREME</span>
-            <span className="loading-screen__hospital-name" aria-hidden="true">Multi Speciality Hospital</span>
             <span className="loading-screen__tagline" aria-hidden="true">Caring lives</span>
           </motion.div>
         </div>

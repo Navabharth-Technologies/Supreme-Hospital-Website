@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Mail } from "lucide-react";
+import Logo from "./Logo.jsx";
 import { Container } from "./ui.jsx";
 import { hospital } from "../data/hospital.js";
 import { telHref } from "../lib.jsx";
@@ -19,8 +20,8 @@ export default function Footer({ onBook }) {
     <footer className="on-dark bg-navy-deep text-white">
       <Container className="grid grid-cols-1 gap-10 py-14 md:grid-cols-[1.3fr_1fr_1.3fr]">
         <div>
-          <a href="#top" className="inline-flex rounded-sm text-[20px] font-semibold leading-tight text-white" aria-label="Supreme Multi Speciality Hospital home">
-            Supreme Multi Speciality<br />Hospital
+          <a href="#top" className="inline-flex rounded-sm" aria-label="Supreme Multi Speciality Hospital home">
+            <Logo className="!h-[88px] !w-[178px]" />
           </a>
           <p className="mt-4 text-[15px] text-white/85">{hospital.tagline}.</p>
           <address className="mt-4 text-[14px] not-italic leading-relaxed text-white/85">{hospital.address.full}</address>
